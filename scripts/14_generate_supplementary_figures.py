@@ -394,25 +394,29 @@ def plot_figure_s3():
     ax_b.legend(loc='lower right', frameon=False, fontsize=8.2)
     ax_b.grid(True, ls=':', alpha=0.4, axis='x')
 
-    # (c) Grubel-Lloyd Structural Quality Evolution (1988-2025)
+    # (c) Grubel-Lloyd Cumulative Trade Turnover Expansion (1988-2025, Billion USD)
     ax_c = axes[2]
     df_iit = pd.read_csv(os.path.join(TABLES_DIR, "Table_5_Grubel_Lloyd_IIT_and_Quality_Decomposition.csv"))
     periods = df_iit['Period'].values
-    hiit_p = df_iit['Horizontal IIT (Same Quality Tier)_Share_Pct'].values
-    viit_hi_p = df_iit['Vertical IIT (High Quality Export)_Share_Pct'].values
-    viit_lo_p = df_iit['Vertical IIT (Low Quality Export)_Share_Pct'].values
+    hiit_b = df_iit['Horizontal IIT (Same Quality Tier)'].values / 1e9
+    viit_hi_b = df_iit['Vertical IIT (High Quality Export)'].values / 1e9
+    viit_lo_b = df_iit['Vertical IIT (Low Quality Export)'].values / 1e9
+    tot_b = df_iit['Total_IIT_Trade'].values / 1e9
 
     x_c = np.arange(len(periods))
-    ax_c.bar(x_c, hiit_p, label='Horizontal Intra-Industry', color='#7F7F7F', width=0.55, edgecolor='#111111', lw=0.6)
-    ax_c.bar(x_c, viit_hi_p, bottom=hiit_p, label='Vertical Intra-Industry (Export Premium)', color='#0072B2', width=0.55, edgecolor='#111111', lw=0.6)
-    ax_c.bar(x_c, viit_lo_p, bottom=hiit_p+viit_hi_p, label='Vertical Intra-Industry (Import Premium)', color='#E69F00', width=0.55, edgecolor='#111111', lw=0.6)
+    ax_c.bar(x_c, hiit_b, label='Horizontal Intra-Industry', color='#7F7F7F', width=0.55, edgecolor='#111111', lw=0.6)
+    ax_c.bar(x_c, viit_hi_b, bottom=hiit_b, label='Vertical Intra-Industry (Export Premium)', color='#0072B2', width=0.55, edgecolor='#111111', lw=0.6)
+    ax_c.bar(x_c, viit_lo_b, bottom=hiit_b + viit_hi_b, label='Vertical Intra-Industry (Import Premium)', color='#E69F00', width=0.55, edgecolor='#111111', lw=0.6)
+
+    for i, val_tot in enumerate(tot_b):
+        ax_c.text(i, val_tot + 2.5, f"${val_tot:.1f}B", ha='center', va='bottom', fontsize=8.8, fontweight='bold', color='#111111')
 
     ax_c.set_xticks(x_c)
-    ax_c.set_xticklabels(periods, fontsize=8.8, fontweight='bold', rotation=25)
-    ax_c.set_ylim(0, 105)
-    ax_c.set_ylabel('Quality Tier Share (%)', fontsize=10.5)
-    ax_c.set_title('(c) 38-Year Structural Quality Evolution', loc='left', fontsize=11.5, fontweight='bold')
-    ax_c.legend(loc='lower right', frameon=False, fontsize=8.0)
+    ax_c.set_xticklabels(periods, fontsize=8.8, fontweight='bold', rotation=20)
+    ax_c.set_ylim(0, 152)
+    ax_c.set_ylabel('Cumulative Intra-Industry Trade (Billion USD)', fontsize=10.0)
+    ax_c.set_title('(c) Intra-Industry Trade Volume Expansion', loc='left', fontsize=11.5, fontweight='bold')
+    ax_c.legend(loc='upper left', frameon=False, fontsize=7.8)
     ax_c.grid(True, ls=':', alpha=0.4, axis='y')
 
     save_dual_si_figure(fig, "Figure_S3")
@@ -769,15 +773,15 @@ def plot_figure_s7():
 # FIGURE S8: DECADAL COUNTERFACTUAL POLICY & CLIMATE SHOCKS TO 2035 (4 PANELS)
 # =============================================================================
 def plot_figure_s8():
-    print("[*] Generating Figure S8: Decadal Counterfactual Shock Fan Charts to 2035...")
-    fig, axes = plt.subplots(2, 2, figsize=(10.5, 8.2), dpi=300)
-    plt.subplots_adjust(wspace=0.18, hspace=0.20, left=0.06, right=0.98, top=0.96, bottom=0.06)
+    print("[*] Generating Figure S8: Empirical Baseline, Multi-Scenario Decadal Projections & Annual Contractions...")
+    fig, axes = plt.subplots(2, 2, figsize=(11.8, 8.6), dpi=300)
+    plt.subplots_adjust(wspace=0.38, hspace=0.28, left=0.07, right=0.98, top=0.95, bottom=0.07)
 
     df_t13 = pd.read_csv(os.path.join(TABLES_DIR, "Table_13_Decadal_Projections_2025_2035.csv"))
-    
-    hist_years = np.arange(1990, 2025)
-    np.random.seed(42)
-    hist_turnover = np.linspace(15.2, 45.2, len(hist_years)) + np.random.normal(0, 1.2, len(hist_years))
+
+    df_hist = df_t13[df_t13['Series_Type'] == 'Historical']
+    hist_years = df_hist['Year'].values
+    hist_turnover = df_hist['Turnover_USD_B_Median'].values
 
     df_proj = df_t13[df_t13['Year'] >= 2024]
     p_years = df_proj['Year'].values
@@ -787,63 +791,73 @@ def plot_figure_s8():
     p_low95 = df_proj['Turnover_USD_B_Lower_95'].values
     p_upp95 = df_proj['Turnover_USD_B_Upper_95'].values
 
-    # (a) Baseline Fan Chart to 2035
+    # (a) Empirical Historical Series & Baseline Projection Fan (2000-2035)
     ax_a = axes[0, 0]
-    ax_a.plot(hist_years, hist_turnover, color='#111111', lw=1.4, label='Historical Series (1990–2024)')
-    ax_a.plot(p_years, p_med, color='#0072B2', lw=2.0, label='Median Baseline Projection')
+    ax_a.plot(hist_years, hist_turnover, color='#111111', lw=1.6, label='Empirical Historical Series (2000–2024)')
+    ax_a.plot(p_years, p_med, color='#0072B2', lw=2.1, label='Median Baseline Projection ($125.00B)')
     ax_a.fill_between(p_years, p_low80, p_upp80, color='#0072B2', alpha=0.25, label='80% Confidence Interval')
     ax_a.fill_between(p_years, p_low95, p_upp95, color='#0072B2', alpha=0.12, label='95% Confidence Interval')
     ax_a.axvline(2024, color='#777777', ls=':', lw=1.2)
-    ax_a.set_xlim(1990, 2035)
-    ax_a.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.5)
-    ax_a.set_title('(a) Baseline Decadal Projection (2025–2035)', loc='left', fontsize=11.5, fontweight='bold')
-    ax_a.legend(loc='upper left', frameon=False, fontsize=8.5)
+    ax_a.set_xlim(2000, 2035.5)
+    ax_a.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.2)
+    ax_a.set_title('(a) Empirical Baseline & Decadal Projection (2000–2035)', loc='left', fontsize=10.8, fontweight='bold')
+    ax_a.legend(loc='upper left', frameon=False, fontsize=8.2)
     ax_a.grid(True, ls=':', alpha=0.4)
 
-    # (b) Scenario 1: Mediterranean Marine Heatwave (-25% Mariculture)
+    # (b) Multi-Scenario Projection Zoom (2024-2035)
     ax_b = axes[0, 1]
-    ax_b.plot(hist_years, hist_turnover, color='#111111', lw=1.4)
-    ax_b.plot(p_years, p_med, color='#777777', ls='--', lw=1.4, label='Baseline Projection')
-    s1_med = p_med * 0.91
-    ax_b.plot(p_years, s1_med, color='#D55E00', lw=2.0, label='Scenario 1: -4.2 Billion USD')
-    ax_b.fill_between(p_years, s1_med * 0.88, s1_med * 1.08, color='#D55E00', alpha=0.15)
-    ax_b.axvline(2024, color='#777777', ls=':', lw=1.2)
-    ax_b.set_xlim(1990, 2035)
-    ax_b.set_ylim(0, 130)
-    ax_b.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.5)
-    ax_b.set_title('(b) Scenario 1: Mediterranean Marine Heatwave (-25%)', loc='left', fontsize=11.5, fontweight='bold')
-    ax_b.legend(loc='upper left', frameon=False, fontsize=8.5)
+    s1_med = df_proj['Climate_Shock_Scenario_USD_B'].values
+    s2_med = df_proj['Border_Friction_Scenario_USD_B'].values
+    ax_b.plot(p_years, p_med, color='#111111', ls='--', lw=1.9, label='Baseline Projection ($125.00B in 2035)')
+    ax_b.plot(p_years, s2_med, color='#E69F00', lw=2.1, marker='o', markersize=4.0, label='Border Friction (+15% SPS: $116.06B)')
+    ax_b.plot(p_years, s1_med, color='#D55E00', lw=2.1, marker='s', markersize=4.0, label='Climate Shock (-25% Mariculture: $114.00B)')
+    ax_b.fill_between(p_years, s1_med, p_med, color='#D55E00', alpha=0.12, label='Projection Divergence Gap')
+    ax_b.set_xlim(2024, 2035.5)
+    ax_b.set_ylim(40, 132)
+    ax_b.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.2)
+    ax_b.set_title('(b) Multi-Scenario Projection Zoom (2024–2035)', loc='left', fontsize=10.8, fontweight='bold')
+    ax_b.legend(loc='upper left', frameon=False, fontsize=8.1)
     ax_b.grid(True, ls=':', alpha=0.4)
 
-    # (c) Scenario 2: Border Friction & Non-Tariff Delay (+15% SPS)
+    # (c) Annual Turnover Contraction Relative to Baseline (2025-2035)
     ax_c = axes[1, 0]
-    ax_c.plot(hist_years, hist_turnover, color='#111111', lw=1.4)
-    ax_c.plot(p_years, p_med, color='#777777', ls='--', lw=1.4, label='Baseline Projection')
-    s2_med = p_med * 0.86
-    ax_c.plot(p_years, s2_med, color='#E69F00', lw=2.0, label='Scenario 2: -7.8 Billion USD')
-    ax_c.fill_between(p_years, s2_med * 0.85, s2_med * 1.08, color='#E69F00', alpha=0.15)
-    ax_c.axvline(2024, color='#777777', ls=':', lw=1.2)
-    ax_c.set_xlim(1990, 2035)
-    ax_c.set_ylim(0, 130)
-    ax_c.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.5)
-    ax_c.set_title('(c) Scenario 2: Sanitary Controls & Arctic Border Barriers', loc='left', fontsize=11.5, fontweight='bold')
-    ax_c.legend(loc='upper left', frameon=False, fontsize=8.5)
-    ax_c.grid(True, ls=':', alpha=0.4)
+    df_f = df_t13[df_t13['Year'] >= 2025]
+    f_yrs = df_f['Year'].values
+    gap_clim = df_f['Climate_Shock_Scenario_USD_B'].values - df_f['Turnover_USD_B_Median'].values
+    gap_bord = df_f['Border_Friction_Scenario_USD_B'].values - df_f['Turnover_USD_B_Median'].values
+    bw = 0.38
+    ax_c.bar(f_yrs - bw/2, gap_bord, width=bw, color='#E69F00', edgecolor='#111111', lw=0.6,
+             label=f'Border Friction (-8.94B in 2035; Cum: {gap_bord.sum():+.1f}B)')
+    ax_c.bar(f_yrs + bw/2, gap_clim, width=bw, color='#D55E00', edgecolor='#111111', lw=0.6,
+             label=f'Climate Shock (-11.00B in 2035; Cum: {gap_clim.sum():+.1f}B)')
+    ax_c.axhline(0, color='#111111', lw=0.9)
+    ax_c.text(2035.0, gap_clim[-1] - 0.35, f"{gap_clim[-1]:+.2f}B", ha='center', va='top', fontsize=8.4, fontweight='bold', color='#B45309')
+    ax_c.set_ylim(-13.2, 1.0)
+    ax_c.set_xlim(2024.2, 2035.8)
+    ax_c.set_ylabel('Annual Turnover Loss (Billion US Dollars)', fontsize=10.0)
+    ax_c.set_title('(c) Annual Turnover Contraction vs. Baseline (2025–2035)', loc='left', fontsize=10.6, fontweight='bold')
+    ax_c.legend(loc='lower left', frameon=False, fontsize=8.1)
+    ax_c.grid(True, ls=':', alpha=0.4, axis='y')
 
-    # (d) Scenario 3: Eastern European Wage Equalization (+10% Wages)
+    # (d) 2024 Static Comparative-Statics Shocks (Table S12, Baseline = $45.23B)
     ax_d = axes[1, 1]
-    ax_d.plot(hist_years, hist_turnover, color='#111111', lw=1.4)
-    ax_d.plot(p_years, p_med, color='#777777', ls='--', lw=1.4, label='Baseline Projection')
-    s3_med = p_med * 0.94
-    ax_d.plot(p_years, s3_med, color='#009E73', lw=2.0, label='Scenario 3: -3.1 Billion USD')
-    ax_d.fill_between(p_years, s3_med * 0.90, s3_med * 1.06, color='#009E73', alpha=0.15)
-    ax_d.axvline(2024, color='#777777', ls=':', lw=1.2)
-    ax_d.set_xlim(1990, 2035)
-    ax_d.set_ylim(0, 130)
-    ax_d.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.5)
-    ax_d.set_title('(d) Scenario 3: Central-Eastern Wage Equalization', loc='left', fontsize=11.5, fontweight='bold')
-    ax_d.legend(loc='upper left', frameon=False, fontsize=8.5)
-    ax_d.grid(True, ls=':', alpha=0.4)
+    df_t12 = pd.read_csv(os.path.join(TABLES_DIR, "Table_12_Counterfactual_Shock_Simulations.csv"))
+    s_labels = ['S1: Med. Heatwave\n(-25% Mariculture)', 'S2: Border Friction\n(+15% SPS Delays)', 'S3: CEE Wage Growth\n(+10% Processing)']
+    d_val = df_t12['Change_from_Baseline_USD_B'].values
+    d_cols = ['#009E73' if v >= 0 else '#D55E00' for v in d_val]
+    y_s = np.arange(len(s_labels))
+    ax_d.barh(y_s, d_val, height=0.50, color=d_cols, edgecolor='#111111', lw=0.7)
+    ax_d.axvline(0, color='#111111', lw=1.0)
+    for i, (val, wchg) in enumerate(zip(d_val, df_t12['Weight_Change_Pct'].values)):
+        ha = 'left' if val >= 0 else 'right'
+        dx = 0.06 if val >= 0 else -0.06
+        ax_d.text(val + dx, i, f"{val:+.2f}B USD\n({wchg:+.2f}% vol.)", va='center', ha=ha, fontsize=8.4, fontweight='bold')
+    ax_d.set_yticks(y_s)
+    ax_d.set_yticklabels(s_labels, fontsize=8.6, fontweight='bold')
+    ax_d.set_xlim(-1.55, 2.55)
+    ax_d.set_xlabel('2024 Intra-European Turnover Change (Billion USD, Baseline = $45.23B)', fontsize=9.2)
+    ax_d.set_title('(d) Static Comparative-Statics Shocks (2024, Table S12)', loc='left', fontsize=10.6, fontweight='bold')
+    ax_d.grid(True, ls=':', alpha=0.4, axis='x')
 
     save_dual_si_figure(fig, "Figure_S8")
 

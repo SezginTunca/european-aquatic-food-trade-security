@@ -525,6 +525,57 @@ def run_food_safety_module():
     df_table_a5.to_csv(table_a5_path, index=False)
     print(f"[+] Saved Table A5 to: {table_a5_path}")
 
+    # Build Table A6: Centered Continuous Origin x Trophic Cross-Partial Interaction GLMs
+    m_pos['TL_Centered_3p5'] = m_pos['Trophic_Level'] - 3.50
+    interaction_specs = [
+        ("Model 1: All Hazards", "Notifications_All"),
+        ("Model 2: Heavy Metals (H5b)", "Notifications_Metals"),
+        ("Model 3: Veterinary Residues (H5a)", "Notifications_Residues"),
+        ("Model 4: Microbial Pathogens (H5c)", "Notifications_Microbial"),
+    ]
+    cross_rows = []
+    for mod_label, dep_var in interaction_specs:
+        form_int = f"{dep_var} ~ Is_Extra_European_int * TL_Centered_3p5 + C(Year)"
+        fit_p = smf.glm(
+            formula=form_int,
+            data=m_pos,
+            family=sm.families.Poisson(),
+            offset=m_pos['log_exposure']
+        ).fit(cov_type='cluster', cov_kwds={'groups': m_pos['Dyad']})
+        fit_nb = smf.glm(
+            formula=form_int,
+            data=m_pos,
+            family=sm.families.NegativeBinomial(alpha=1.0),
+            offset=m_pos['log_exposure']
+        ).fit(cov_type='cluster', cov_kwds={'groups': m_pos['Dyad']})
+        for est_label, fit_obj in [
+            ("Poisson GLM (Offset, Dyad-Clustered SE)", fit_p),
+            ("Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)", fit_nb),
+        ]:
+            for p_key in ['Is_Extra_European_int', 'TL_Centered_3p5', 'Is_Extra_European_int:TL_Centered_3p5']:
+                c_val = float(fit_obj.params[p_key])
+                se_val = float(fit_obj.bse[p_key])
+                z_val = float(fit_obj.tvalues[p_key])
+                pv_val = float(fit_obj.pvalues[p_key])
+                ci_l, ci_u = fit_obj.conf_int().loc[p_key]
+                cross_rows.append({
+                    'Model': mod_label,
+                    'Estimator': est_label,
+                    'Dependent_Variable': dep_var,
+                    'Parameter': p_key,
+                    'Coefficient': round(c_val, 4),
+                    'Std_Error': round(se_val, 4),
+                    'Z_Statistic': round(z_val, 3),
+                    'P_Value': round(pv_val, 6),
+                    'CI_95_Lower': round(float(ci_l), 4),
+                    'CI_95_Upper': round(float(ci_u), 4),
+                    'Incidence_Rate_Ratio_IRR': round(float(np.exp(c_val)), 4),
+                })
+    df_table_a6 = pd.DataFrame(cross_rows)
+    table_a6_path = os.path.join(TABLES_DIR, "Table_A6_Hazard_Cross_Partial_Interaction.csv")
+    df_table_a6.to_csv(table_a6_path, index=False)
+    print(f"[+] Saved Table A6 to: {table_a6_path}")
+
     # Build Table A4: Hazard Rates by Supplier Archetype
     df_rej['Exporting_ISO3'] = df_rej['Exporting_Country_ISO3'].str.strip().str.upper()
     def get_rej_archetype(iso):

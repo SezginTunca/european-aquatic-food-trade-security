@@ -162,16 +162,22 @@ def build_feature_dataset():
     df_agg['Log_Distance'] = np.log(np.maximum(df_agg['Distance_KM'], 10.0))
     df_agg['Contiguity'] = contiguities
     
-    # Processing Form Ordinal Mapping (0: Whole Fresh, 1: Frozen, 2: Fresh Fillet, 3: Frozen Fillet, 4: Smoked/Cured, 5: Canned/Prepared)
-    pf_map = {
-        'Whole Fresh/Chilled': 0,
-        'Whole Frozen': 1,
-        'Fresh/Chilled Fillets': 2,
-        'Frozen Fillets': 3,
-        'Smoked/Dried/Salted': 4,
-        'Canned/Prepared': 5
+    # Processing Form Ordinal Ladder (0: Live/Shellfish to 5: Smoked/Cured/Prepared)
+    # plus Non-Live Cold-Chain Indicator (0: Live, 1: Cold-Chain & Processed) for Pooled PPML Table 11
+    pf_ladder_map = {
+        'Live': 0,
+        'Live / Fresh / Chilled Shellfish': 0,
+        'Fresh / Chilled Whole Round': 1,
+        'Frozen Whole Round': 2,
+        'Other Form': 2,
+        'Fresh / Chilled Fillet & Meat': 3,
+        'Frozen Fillet & Meat': 4,
+        'Flours, Meals & Pellets Fit for Human Consumption': 4,
+        'Smoked / Cured / Dried / Salted': 5,
+        'Prepared / Preserved / Canned': 5
     }
-    df_agg['Processing_Form_Ordinal'] = df_agg['Processing_Form'].map(pf_map).fillna(1)
+    df_agg['Processing_Form_Ordinal'] = df_agg['Processing_Form'].map(pf_ladder_map).fillna(2)
+    df_agg['Processing_Form_NonLive'] = (df_agg['Processing_Form'] != 'Live').astype(int)
     
     # Load FAO Consumption & Self-Sufficiency Panel
     fao_csv = os.path.join(DATA_DIR, "eu_fao_consumption_self_sufficiency_1950_2024.csv")
@@ -282,11 +288,19 @@ def run_ml_gravity_models(df):
     rf.fit(X_train, y_train)
     y_pred_rf = rf.predict(X_test)
     
-    # 4. XGBoost Regressor
-    print("[*] Training Model 4: Gradient Boosted Trees (XGBoost)...")
+    # 4a. XGBoost Baseline Gravity (Non-Live Indicator) & 4b. XGBoost Processing Ladder (0..5)
+    print("[*] Training Model 4a & 4b: Gradient Boosted Trees (XGBoost)...")
+    base_features = [c if c != 'Processing_Form_Ordinal' else 'Processing_Form_NonLive' for c in features]
+    xgb_base = xgb.XGBRegressor(
+        n_estimators=150, learning_rate=0.08, max_depth=8, subsample=0.8,
+        colsample_bytree=0.8, random_state=42, n_jobs=1
+    )
+    xgb_base.fit(df.loc[train_mask, base_features], y_train)
+    y_pred_xgb_base = xgb_base.predict(df.loc[test_mask, base_features])
+
     xgb_model = xgb.XGBRegressor(
         n_estimators=150, learning_rate=0.08, max_depth=8, subsample=0.8,
-        colsample_bytree=0.8, random_state=42, n_jobs=-1
+        colsample_bytree=0.8, random_state=42, n_jobs=1
     )
     xgb_model.fit(X_train, y_train)
     y_pred_xgb = xgb_model.predict(X_test)
@@ -309,7 +323,8 @@ def run_ml_gravity_models(df):
         get_metrics(y_test, y_pred_ols, "Baseline 1: Standard OLS Linear Gravity"),
         get_metrics(y_test, y_pred_ridge, "Baseline 2: Regularized Ridge Gravity"),
         get_metrics(y_test, y_pred_rf, "Model 3: Random Forest Regressor"),
-        get_metrics(y_test, y_pred_xgb, "Model 4: Extreme Gradient Boosting (XGBoost)")
+        get_metrics(y_test, y_pred_xgb_base, "Model 4a: Extreme Gradient Boosting (XGBoost Baseline Gravity)"),
+        get_metrics(y_test, y_pred_xgb, "Model 4b: Extreme Gradient Boosting (XGBoost Processing Ladder)")
     ]
     df_metrics = pd.DataFrame(metrics_list)
     out_table_9 = os.path.join(TABLES_DIR, "Table_9_ML_vs_Econometric_Gravity_Comparison.csv")
@@ -356,7 +371,7 @@ def run_structural_ppml_gravity(df):
     # Scale Trade Value for numerical stability in Poisson GLM (in Thousands USD)
     y_raw = df['Trade_Value_USD'] / 1e3
     
-    # Model 1: Pooled PPML for Corridors and Value-Added Processing Ladder
+    # Model 1: Pooled PPML for Corridors and Cold-Chain / Processed Form Indicator
     pooled_features = [
         'Log_Distance', 'Contiguity', 'Is_Intra_EU27', 'Is_Norway_Corridor',
         'Is_Turkey_Corridor', 'Is_Iceland_Corridor', 'Is_UK_Corridor',
@@ -364,7 +379,9 @@ def run_structural_ppml_gravity(df):
         'Exporter_RCA', 'Importer_Self_Sufficiency_Pct', 'Post_2004_Enlargement',
         'Post_2014_Russian_Ban', 'Post_2020_Brexit_COVID'
     ]
-    X_pooled = sm.add_constant(df[pooled_features].astype(float))
+    df_pool = df[pooled_features].copy()
+    df_pool['Processing_Form_Ordinal'] = df['Processing_Form_NonLive']
+    X_pooled = sm.add_constant(df_pool.astype(float))
     print("[*] Estimating Model 1: Pooled PPML (Corridor & Processing Multipliers)...")
     poisson_pooled = GLM(y_raw, X_pooled, family=sm.families.Poisson()).fit(cov_type='HC1')
     

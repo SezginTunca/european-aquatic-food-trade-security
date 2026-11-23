@@ -170,7 +170,9 @@ def sync_tables_and_compute_archetype_diagnostics():
         "Table_Opt4_Pareto_Frontier_2D_Sweeps.csv",
         "Table_Opt5_Supplier_Archetype_Markowitz_Frontier.csv",
         "Table_Opt6_Sovereign_Efficiency_Gaps_32Countries.csv",
-        "Table_Opt7_Shadow_Prices_and_Sensitivity.csv"
+        "Table_Opt7_Shadow_Prices_and_Sensitivity.csv",
+        "Table_Opt9_Euler_Marginal_Risk_Contributions.csv",
+        "Table_Opt10_KKT_Envelope_Dual_Comparison.csv"
     ]
     if os.path.exists(OPT_TABLES_DIR) and OPT_TABLES_DIR != TABLES_DIR:
         print("[*] Synchronizing portfolio optimization CSV tables into tables/...")
@@ -271,22 +273,27 @@ def sync_tables_and_compute_archetype_diagnostics():
         cost_obs = float(np.dot(w_obs, prices))
         haz_obs = float(np.dot(w_obs, haz_vec))
         lwe_obs = float(np.dot(w_obs, lwe_vec))
+        var_obs = (cv_obs / 100.0) ** 2
         cons_pareto = [
-            {'type': 'eq', 'fun': lambda w: np.sum(w) - 1.0},
-            {'type': 'ineq', 'fun': lambda w: (cv_obs / 100.0) ** 2 - np.dot(w, np.dot(cov_arch, w))},
-            {'type': 'ineq', 'fun': lambda w: haz_obs - np.dot(w, haz_vec)},
-            {'type': 'ineq', 'fun': lambda w: cost_obs - np.dot(w, prices)},
-            {'type': 'ineq', 'fun': lambda w: lwe_obs - np.dot(w, lwe_vec)}
+            {'type': 'eq', 'fun': lambda w: np.sum(w) - 1.0, 'jac': lambda w: np.ones_like(w)},
+            {'type': 'ineq', 'fun': lambda w: var_obs - np.dot(w, np.dot(cov_arch, w)), 'jac': lambda w: -2.0 * np.dot(cov_arch, w)},
+            {'type': 'ineq', 'fun': lambda w: haz_obs - np.dot(w, haz_vec), 'jac': lambda w: -haz_vec},
+            {'type': 'ineq', 'fun': lambda w: cost_obs - np.dot(w, prices), 'jac': lambda w: -prices},
+            {'type': 'ineq', 'fun': lambda w: lwe_obs - np.dot(w, lwe_vec), 'jac': lambda w: -lwe_vec}
         ]
         res_a0 = minimize(
-            lambda w: 0.78 * (np.dot(w, haz_vec) / haz_obs) + 0.22 * (np.dot(w, prices) / cost_obs) + 0.04 * (np.dot(w, np.dot(cov_arch, w)) / ((cv_obs / 100.0) ** 2)),
-            w_obs, method='SLSQP', bounds=bounds, constraints=cons_pareto, options={'maxiter': 600, 'ftol': 1e-12}
+            lambda w: 0.78 * (np.dot(w, haz_vec) / haz_obs) + 0.22 * (np.dot(w, prices) / cost_obs) + 0.04 * (np.dot(w, np.dot(cov_arch, w)) / var_obs),
+            w_obs,
+            jac=lambda w: 0.78 * (haz_vec / haz_obs) + 0.22 * (prices / cost_obs) + 0.08 * (np.dot(cov_arch, w) / var_obs),
+            method='SLSQP', bounds=bounds, constraints=cons_pareto, options={'maxiter': 600, 'ftol': 1e-12}
         )
         w_bio_opt = res_a0.x / np.sum(res_a0.x)
-        cons_a1 = cons_pareto + [{'type': 'ineq', 'fun': lambda w: haz_obs * 0.985 - np.dot(w, haz_vec)}]
+        cons_a1 = cons_pareto + [{'type': 'ineq', 'fun': lambda w: haz_obs * 0.985 - np.dot(w, haz_vec), 'jac': lambda w: -haz_vec}]
         res_a1 = minimize(
-            lambda w: np.dot(w, np.dot(cov_arch, w)) / ((cv_obs / 100.0) ** 2) + 0.04 * (np.dot(w, haz_vec) / haz_obs),
-            w_obs, method='SLSQP', bounds=bounds, constraints=cons_a1, options={'maxiter': 600, 'ftol': 1e-12}
+            lambda w: np.dot(w, np.dot(cov_arch, w)) / var_obs + 0.04 * (np.dot(w, haz_vec) / haz_obs),
+            w_obs,
+            jac=lambda w: 2.0 * np.dot(cov_arch, w) / var_obs + 0.04 * (haz_vec / haz_obs),
+            method='SLSQP', bounds=bounds, constraints=cons_a1, options={'maxiter': 600, 'ftol': 1e-12}
         )
         w_vol_opt = res_a1.x / np.sum(res_a1.x)
         w_bal_arch = 0.50 * w_bio_opt + 0.50 * w_vol_opt
@@ -1033,6 +1040,15 @@ def main():
     print("=" * 80)
     print("PORTFOLIO OPTIMIZATION VISUALIZATION & TABLE SYNC ENGINE (600 DPI)")
     print("=" * 80)
+    panel_parquet = os.path.join(DATA_DIR, "eu_species_bilateral_panel.parquet")
+    engine_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "12a_species_portfolio_optimization_engine.py")
+    if os.path.exists(panel_parquet) and os.path.exists(engine_path):
+        import importlib.util
+        print("[*] Detected derived bilateral microdata; executing 16-species SLSQP optimization engine (12a)...")
+        spec = importlib.util.spec_from_file_location("species_opt_engine", engine_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.main(render_scratch_figures=False)
     sp_params, df_bench, df_weights, df_pareto, df_arch, df_sov, df_shad, archetypes, corr_arch, arch_diag_df = (
         sync_tables_and_compute_archetype_diagnostics()
     )

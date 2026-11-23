@@ -1,6 +1,6 @@
 {
-  "title": "Replication Codebase: Continental Trade Specialization Sustains European Aquatic Food Security Beyond Local Ecological Boundaries",
-  "description": "Complete replication codebase and analytical synthesis matrices for 'Continental Trade Specialization Sustains European Aquatic Food Security Beyond Local Ecological Boundaries' published in Frontiers in Sustainable Food Systems. Contains modular Python scripts for data harmonization, econometric trade indices (Balassa RCA, GHM IIT, HHI), gravity network modeling (structural PPML and ML TreeSHAP), food safety hazard modeling, consumer access buffering, ecological harvest displacement, nutrient pricing, extra-EU partner sourcing, and constrained Markowitz-Pareto portfolio optimization.",
+  "title": "Replication Codebase: Rebalancing Seafood Trade Portfolios Strengthens European Supply Stability and Reduces Ecological and Safety Risks",
+  "description": "Complete replication codebase and analytical synthesis matrices for 'Rebalancing Seafood Trade Portfolios Strengthens European Supply Stability and Reduces Ecological and Safety Risks' published in Frontiers in Sustainable Food Systems. Contains modular Python scripts for data harmonization, econometric trade indices (Balassa RCA, GHM IIT, HHI), gravity network modeling (structural PPML and ML TreeSHAP), food safety hazard modeling, consumer access stabilization, ecological harvest displacement, nutrient pricing, extra-EU partner sourcing, and constrained Markowitz-Pareto portfolio optimization.",
   "upload_type": "software",
   "access_right": "open",
   "license": "mit",
@@ -32,4 +32,3 @@
     }
   ]
 }
-

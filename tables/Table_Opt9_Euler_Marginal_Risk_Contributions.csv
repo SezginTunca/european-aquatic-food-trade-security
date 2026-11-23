@@ -1,0 +1,193 @@
+Region,Portfolio_Regime,Species_Group,Portfolio_CV_Pct,Weight_Share_Pct,Indiv_Species_CV_Pct,Partial_dCV_dw_Pct,Euler_MRC_CV_Pct_Pts,Risk_Contribution_Share_Pct,Portfolio_Covariance_Beta,Is_Variance_Hedge
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Atlantic & Pacific Salmon,11.9519,18.349,12.312,7.5779,1.3905,11.634,0.634,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Bluefin Tuna & Major Tunas,11.9519,11.2669,9.4809,5.5941,0.6303,5.273,0.468,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Cod, Hake, Pollock & Whitefish",11.9519,18.4502,28.5426,16.2405,2.9964,25.071,1.3588,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Crabs, Lobsters & Other Crustaceans",11.9519,1.2789,12.7749,4.4128,0.0564,0.472,0.3692,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),European Seabass,11.9519,1.695,52.9137,22.17,0.3758,3.144,1.8549,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Flatfish & Turbot,11.9519,2.6494,18.0753,10.2033,0.2703,2.262,0.8537,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Gilthead Seabream,11.9519,1.3225,40.6818,22.7131,0.3004,2.513,1.9004,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Herring, Sardines & Small Pelagics",11.9519,8.9747,10.5679,5.1834,0.4652,3.892,0.4337,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Mackerel & Horse Mackerel,11.9519,5.0124,18.4469,9.9549,0.499,4.175,0.8329,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Mussels, Oysters & Bivalves",11.9519,4.377,15.2672,0.213,0.0093,0.078,0.0178,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Other Marine & Freshwater Finfish,11.9519,7.1121,123.2334,59.2504,4.214,35.258,4.9574,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Pangasius, Tilapia & Freshwater Catfish",11.9519,1.8552,63.4958,22.3876,0.4153,3.475,1.8731,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Rainbow & Freshwater Trout,11.9519,1.2303,20.6502,8.7898,0.1081,0.905,0.7354,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Sea Cucumber, Urchins & Invertebrates",11.9519,0.1121,107.3491,28.8282,0.0323,0.27,2.412,False
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),Shrimp & Prawns,11.9519,9.0863,8.6154,-0.4168,-0.0379,-0.317,-0.0349,True
+Pan-Europe (All 32 Nations),1. Observed Baseline (2015–2024),"Squid, Cuttlefish & Octopus",11.9519,7.228,14.7745,3.1331,0.2265,1.895,0.2621,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Atlantic & Pacific Salmon,9.0218,17.2481,12.312,8.3966,1.4482,16.053,0.9307,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Bluefin Tuna & Major Tunas,9.0218,8.7562,9.4809,6.2666,0.5487,6.082,0.6946,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Cod, Hake, Pollock & Whitefish",9.0218,8.3768,28.5426,18.4805,1.5481,17.159,2.0484,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Crabs, Lobsters & Other Crustaceans",9.0218,0.5755,12.7749,4.7159,0.0271,0.301,0.5227,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,European Seabass,9.0218,0.7627,52.9137,26.8154,0.2045,2.267,2.9723,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Flatfish & Turbot,9.0218,3.0494,18.0753,12.3532,0.3767,4.175,1.3693,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Gilthead Seabream,9.0218,0.5951,40.6818,25.0265,0.1489,1.651,2.774,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Herring, Sardines & Small Pelagics",9.0218,20.1932,10.5679,6.2161,1.2552,13.913,0.689,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Mackerel & Horse Mackerel,9.0218,11.2779,18.4469,12.0787,1.3622,15.099,1.3388,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Mussels, Oysters & Bivalves",9.0218,4.9023,15.2672,0.8436,0.0414,0.458,0.0935,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Other Marine & Freshwater Finfish,9.0218,3.2005,123.2334,35.9407,1.1503,12.75,3.9838,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Pangasius, Tilapia & Freshwater Catfish",9.0218,0.8348,63.4958,25.8301,0.2156,2.39,2.8631,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Rainbow & Freshwater Trout,9.0218,3.7303,20.6502,10.7678,0.4017,4.452,1.1935,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Sea Cucumber, Urchins & Invertebrates",9.0218,0.15,107.3491,33.3502,0.05,0.554,3.6966,False
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,Shrimp & Prawns,9.0218,8.5411,8.6154,-1.0394,-0.0888,-0.984,-0.1152,True
+Pan-Europe (All 32 Nations),5. Balanced 4D Pareto-Optimal,"Squid, Cuttlefish & Octopus",9.0218,7.8062,14.7745,4.2507,0.3318,3.678,0.4712,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Atlantic & Pacific Salmon,11.55,19.2256,12.288,7.9666,1.5316,13.261,0.6898,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Bluefin Tuna & Major Tunas,11.55,10.8018,9.5609,5.453,0.589,5.1,0.4721,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Cod, Hake, Pollock & Whitefish",11.55,18.1052,29.3562,16.3073,2.9525,25.563,1.4119,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Crabs, Lobsters & Other Crustaceans",11.55,1.3097,13.9675,3.8989,0.0511,0.442,0.3376,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),European Seabass,11.55,1.6988,48.3125,23.726,0.403,3.49,2.0542,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Flatfish & Turbot,11.55,2.8534,18.3882,10.3403,0.295,2.555,0.8953,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Gilthead Seabream,11.55,1.4092,39.4755,23.1362,0.326,2.823,2.0031,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Herring, Sardines & Small Pelagics",11.55,9.0436,10.1725,4.9123,0.4442,3.846,0.4253,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Mackerel & Horse Mackerel,11.55,4.0245,17.7537,8.7784,0.3533,3.059,0.76,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Mussels, Oysters & Bivalves",11.55,4.736,15.3877,0.0884,0.0042,0.036,0.0077,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Other Marine & Freshwater Finfish,11.55,6.9859,122.8424,54.9757,3.8405,33.251,4.7598,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Pangasius, Tilapia & Freshwater Catfish",11.55,1.7441,65.5796,25.0896,0.4376,3.789,2.1723,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Rainbow & Freshwater Trout,11.55,1.3307,20.4662,10.008,0.1332,1.153,0.8665,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Sea Cucumber, Urchins & Invertebrates",11.55,0.1135,112.8501,33.3781,0.0379,0.328,2.8899,False
+EU-27 Aggregate,1. Observed Baseline (2015–2024),Shrimp & Prawns,11.55,8.7705,8.7035,-0.7307,-0.0641,-0.555,-0.0633,True
+EU-27 Aggregate,1. Observed Baseline (2015–2024),"Squid, Cuttlefish & Octopus",11.55,7.8476,15.0798,2.7372,0.2148,1.86,0.237,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Atlantic & Pacific Salmon,8.6974,18.0721,12.288,8.8325,1.5962,18.353,1.0155,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Bluefin Tuna & Major Tunas,8.6974,8.2336,9.5609,6.2201,0.5121,5.888,0.7152,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Cod, Hake, Pollock & Whitefish",8.6974,8.1473,29.3562,18.8387,1.5349,17.647,2.166,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Crabs, Lobsters & Other Crustaceans",8.6974,0.5894,13.9675,3.9109,0.023,0.265,0.4497,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,European Seabass,8.6974,0.7644,48.3125,28.3485,0.2167,2.492,3.2594,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Flatfish & Turbot,8.6974,3.2534,18.3882,12.597,0.4098,4.712,1.4484,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Gilthead Seabream,8.6974,0.6341,39.4755,25.5736,0.1622,1.865,2.9404,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Herring, Sardines & Small Pelagics",8.6974,20.348,10.1725,5.9277,1.2062,13.868,0.6816,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Mackerel & Horse Mackerel,8.6974,10.0245,17.7537,10.8091,1.0836,12.459,1.2428,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Mussels, Oysters & Bivalves",8.6974,5.3043,15.3877,0.5144,0.0273,0.314,0.0591,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Other Marine & Freshwater Finfish,8.6974,3.1436,122.8424,30.2642,0.9514,10.939,3.4797,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Pangasius, Tilapia & Freshwater Catfish",8.6974,0.7848,65.5796,28.9474,0.2272,2.612,3.3283,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Rainbow & Freshwater Trout,8.6974,3.8307,20.4662,12.1062,0.4637,5.332,1.3919,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Sea Cucumber, Urchins & Invertebrates",8.6974,0.15,112.8501,38.1197,0.0572,0.657,4.3829,False
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,Shrimp & Prawns,8.6974,8.2443,8.7035,-1.1795,-0.0972,-1.118,-0.1356,True
+EU-27 Aggregate,5. Balanced 4D Pareto-Optimal,"Squid, Cuttlefish & Octopus",8.6974,8.4754,15.0798,3.8122,0.3231,3.715,0.4383,False
+Western Europe,1. Observed Baseline (2015–2024),Atlantic & Pacific Salmon,18.3885,15.3615,17.3273,14.2614,2.1908,11.914,0.7756,False
+Western Europe,1. Observed Baseline (2015–2024),Bluefin Tuna & Major Tunas,18.3885,11.7166,12.0583,6.3321,0.7419,4.035,0.3444,False
+Western Europe,1. Observed Baseline (2015–2024),"Cod, Hake, Pollock & Whitefish",18.3885,22.0018,45.7781,33.3287,7.3329,39.878,1.8125,False
+Western Europe,1. Observed Baseline (2015–2024),"Crabs, Lobsters & Other Crustaceans",18.3885,1.6032,19.7419,5.0852,0.0815,0.443,0.2765,False
+Western Europe,1. Observed Baseline (2015–2024),European Seabass,18.3885,2.2215,61.2928,33.6125,0.7467,4.061,1.8279,False
+Western Europe,1. Observed Baseline (2015–2024),Flatfish & Turbot,18.3885,2.7747,23.965,14.6222,0.4057,2.206,0.7952,False
+Western Europe,1. Observed Baseline (2015–2024),Gilthead Seabream,18.3885,1.0441,50.6759,29.5435,0.3085,1.678,1.6066,False
+Western Europe,1. Observed Baseline (2015–2024),"Herring, Sardines & Small Pelagics",18.3885,8.325,13.619,7.4234,0.618,3.361,0.4037,False
+Western Europe,1. Observed Baseline (2015–2024),Mackerel & Horse Mackerel,18.3885,4.4867,28.8018,11.3129,0.5076,2.76,0.6152,False
+Western Europe,1. Observed Baseline (2015–2024),"Mussels, Oysters & Bivalves",18.3885,5.2185,11.6426,5.9475,0.3104,1.688,0.3234,False
+Western Europe,1. Observed Baseline (2015–2024),Other Marine & Freshwater Finfish,18.3885,7.3905,135.383,48.9086,3.6146,19.657,2.6597,False
+Western Europe,1. Observed Baseline (2015–2024),"Pangasius, Tilapia & Freshwater Catfish",18.3885,2.6059,55.5256,33.0055,0.8601,4.677,1.7949,False
+Western Europe,1. Observed Baseline (2015–2024),Rainbow & Freshwater Trout,18.3885,1.6966,26.1812,17.9554,0.3046,1.657,0.9764,False
+Western Europe,1. Observed Baseline (2015–2024),"Sea Cucumber, Urchins & Invertebrates",18.3885,0.0842,195.0967,70.1099,0.0591,0.321,3.8127,False
+Western Europe,1. Observed Baseline (2015–2024),Shrimp & Prawns,18.3885,10.9759,9.4514,1.1596,0.1273,0.692,0.0631,False
+Western Europe,1. Observed Baseline (2015–2024),"Squid, Cuttlefish & Octopus",18.3885,2.4933,17.123,7.1728,0.1788,0.973,0.3901,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Atlantic & Pacific Salmon,14.2182,14.4398,17.3273,14.8845,2.1493,15.116,1.0469,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Bluefin Tuna & Major Tunas,14.2182,11.2479,12.0583,5.8701,0.6603,4.644,0.4129,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Cod, Hake, Pollock & Whitefish",14.2182,9.9008,45.7781,35.1627,3.4814,24.485,2.4731,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Crabs, Lobsters & Other Crustaceans",14.2182,0.7214,19.7419,4.3526,0.0314,0.221,0.3061,False
+Western Europe,5. Balanced 4D Pareto-Optimal,European Seabass,14.2182,0.9997,61.2928,37.9102,0.379,2.665,2.6663,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Flatfish & Turbot,14.2182,3.1747,23.965,17.2458,0.5475,3.851,1.2129,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Gilthead Seabream,14.2182,2.51,50.6759,32.7042,0.8209,5.773,2.3002,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Herring, Sardines & Small Pelagics",14.2182,18.7313,13.619,8.7819,1.645,11.569,0.6177,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Mackerel & Horse Mackerel,14.2182,10.4867,28.8018,14.9174,1.5643,11.002,1.0492,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Mussels, Oysters & Bivalves",14.2182,5.8447,11.6426,6.715,0.3925,2.76,0.4723,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Other Marine & Freshwater Finfish,14.2182,3.3257,135.383,27.1159,0.9018,6.343,1.9071,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Pangasius, Tilapia & Freshwater Catfish",14.2182,1.1727,55.5256,36.3521,0.4263,2.998,2.5567,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Rainbow & Freshwater Trout,14.2182,4.1966,26.1812,19.0751,0.8005,5.63,1.3416,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Sea Cucumber, Urchins & Invertebrates",14.2182,0.15,195.0967,74.6371,0.112,0.787,5.2494,False
+Western Europe,5. Balanced 4D Pareto-Optimal,Shrimp & Prawns,14.2182,10.2046,9.4514,0.7705,0.0786,0.553,0.0542,False
+Western Europe,5. Balanced 4D Pareto-Optimal,"Squid, Cuttlefish & Octopus",14.2182,2.8933,17.123,7.8646,0.2275,1.6,0.5531,False
+Southern Europe,1. Observed Baseline (2015–2024),Atlantic & Pacific Salmon,9.0189,6.4378,10.1898,6.2025,0.3993,4.427,0.6877,False
+Southern Europe,1. Observed Baseline (2015–2024),Bluefin Tuna & Major Tunas,9.0189,18.1968,10.2351,5.5899,1.0172,11.278,0.6198,False
+Southern Europe,1. Observed Baseline (2015–2024),"Cod, Hake, Pollock & Whitefish",9.0189,13.9842,19.5978,6.1588,0.8613,9.55,0.6829,False
+Southern Europe,1. Observed Baseline (2015–2024),"Crabs, Lobsters & Other Crustaceans",9.0189,1.7063,10.9251,2.9217,0.0499,0.553,0.3239,False
+Southern Europe,1. Observed Baseline (2015–2024),European Seabass,9.0189,2.1457,42.1216,9.3264,0.2001,2.219,1.0341,False
+Southern Europe,1. Observed Baseline (2015–2024),Flatfish & Turbot,9.0189,2.6881,19.9441,9.8175,0.2639,2.926,1.0886,False
+Southern Europe,1. Observed Baseline (2015–2024),Gilthead Seabream,9.0189,2.6108,38.7628,13.6202,0.3556,3.943,1.5102,False
+Southern Europe,1. Observed Baseline (2015–2024),"Herring, Sardines & Small Pelagics",9.0189,6.1952,13.4926,-2.587,-0.1603,-1.777,-0.2868,True
+Southern Europe,1. Observed Baseline (2015–2024),Mackerel & Horse Mackerel,9.0189,2.9959,23.4231,-6.2536,-0.1874,-2.077,-0.6934,True
+Southern Europe,1. Observed Baseline (2015–2024),"Mussels, Oysters & Bivalves",9.0189,6.733,26.6586,-0.6216,-0.0419,-0.464,-0.0689,True
+Southern Europe,1. Observed Baseline (2015–2024),Other Marine & Freshwater Finfish,9.0189,7.2103,113.847,68.9789,4.9736,55.147,7.6483,False
+Southern Europe,1. Observed Baseline (2015–2024),"Pangasius, Tilapia & Freshwater Catfish",9.0189,1.4869,90.9345,-2.8262,-0.042,-0.466,-0.3134,True
+Southern Europe,1. Observed Baseline (2015–2024),Rainbow & Freshwater Trout,9.0189,0.2225,36.6151,0.2937,0.0007,0.007,0.0326,False
+Southern Europe,1. Observed Baseline (2015–2024),"Sea Cucumber, Urchins & Invertebrates",9.0189,0.1094,93.8678,-2.2236,-0.0024,-0.027,-0.2466,True
+Southern Europe,1. Observed Baseline (2015–2024),Shrimp & Prawns,9.0189,9.1485,11.0633,0.3685,0.0337,0.374,0.0409,False
+Southern Europe,1. Observed Baseline (2015–2024),"Squid, Cuttlefish & Octopus",9.0189,18.1286,15.7103,7.1579,1.2976,14.388,0.7937,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Atlantic & Pacific Salmon,6.1527,6.0515,10.1898,7.1068,0.4301,6.99,1.1551,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Bluefin Tuna & Major Tunas,6.1527,13.1845,10.2351,6.2779,0.8277,13.453,1.0204,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Cod, Hake, Pollock & Whitefish",6.1527,13.4249,19.5978,11.1355,1.4949,24.297,1.8099,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Crabs, Lobsters & Other Crustaceans",6.1527,0.7678,10.9251,2.7824,0.0214,0.347,0.4522,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,European Seabass,6.1527,0.9656,42.1216,16.6366,0.1606,2.611,2.704,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Flatfish & Turbot,6.1527,1.2096,19.9441,13.0302,0.1576,2.562,2.1178,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Gilthead Seabream,6.1527,1.1748,38.7628,18.1084,0.2127,3.458,2.9432,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Herring, Sardines & Small Pelagics",6.1527,13.9393,13.4926,2.1583,0.3009,4.89,0.3508,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Mackerel & Horse Mackerel,6.1527,8.9959,23.4231,4.1246,0.371,6.031,0.6704,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Mussels, Oysters & Bivalves",6.1527,7.541,26.6586,2.9885,0.2254,3.663,0.4857,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Other Marine & Freshwater Finfish,6.1527,3.2446,113.847,13.7218,0.4452,7.236,2.2302,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Pangasius, Tilapia & Freshwater Catfish",6.1527,0.6691,90.9345,16.2149,0.1085,1.763,2.6354,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Rainbow & Freshwater Trout,6.1527,0.5028,36.6151,9.3648,0.0471,0.765,1.5221,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Sea Cucumber, Urchins & Invertebrates",6.1527,0.15,93.8678,25.4527,0.0382,0.621,4.1369,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,Shrimp & Prawns,6.1527,8.5996,11.0633,0.7274,0.0626,1.017,0.1182,False
+Southern Europe,5. Balanced 4D Pareto-Optimal,"Squid, Cuttlefish & Octopus",6.1527,19.5789,15.7103,6.3783,1.2488,20.297,1.0367,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Atlantic & Pacific Salmon,14.5208,26.8118,15.252,3.1584,0.8468,5.832,0.2175,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Bluefin Tuna & Major Tunas,14.5208,4.4988,10.9806,3.0785,0.1385,0.954,0.212,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Cod, Hake, Pollock & Whitefish",14.5208,20.7934,26.0093,9.005,1.8725,12.895,0.6201,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Crabs, Lobsters & Other Crustaceans",14.5208,0.1812,38.8586,6.1919,0.0112,0.077,0.4264,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),European Seabass,14.5208,0.4585,39.4048,15.5912,0.0715,0.492,1.0737,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Flatfish & Turbot,14.5208,1.363,46.7545,3.7449,0.051,0.352,0.2579,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Gilthead Seabream,14.5208,0.4864,39.3559,17.0501,0.0829,0.571,1.1742,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Herring, Sardines & Small Pelagics",14.5208,16.1506,25.4637,18.0146,2.9095,20.037,1.2406,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Mackerel & Horse Mackerel,14.5208,8.4062,24.6629,13.4248,1.1285,7.772,0.9245,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Mussels, Oysters & Bivalves",14.5208,0.9735,15.6827,-1.1447,-0.0111,-0.077,-0.0788,True
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Other Marine & Freshwater Finfish,14.5208,9.4913,124.4791,73.6176,6.9872,48.119,5.0698,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Pangasius, Tilapia & Freshwater Catfish",14.5208,2.9942,58.9094,15.1803,0.4545,3.13,1.0454,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Rainbow & Freshwater Trout,14.5208,2.753,21.1225,-1.2869,-0.0354,-0.244,-0.0886,True
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Sea Cucumber, Urchins & Invertebrates",14.5208,0.3302,85.3506,-3.1858,-0.0105,-0.072,-0.2194,True
+Central & Eastern Europe,1. Observed Baseline (2015–2024),Shrimp & Prawns,14.5208,2.4561,22.211,2.3245,0.0571,0.393,0.1601,False
+Central & Eastern Europe,1. Observed Baseline (2015–2024),"Squid, Cuttlefish & Octopus",14.5208,1.8517,12.7273,-1.807,-0.0335,-0.23,-0.1244,True
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Atlantic & Pacific Salmon,13.3591,22.6813,15.252,3.6548,0.829,6.205,0.2736,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Bluefin Tuna & Major Tunas,13.3591,2.0244,10.9806,2.5236,0.0511,0.382,0.1889,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Cod, Hake, Pollock & Whitefish",13.3591,15.1748,26.0093,12.3339,1.8716,14.01,0.9233,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Crabs, Lobsters & Other Crustaceans",13.3591,0.15,38.8586,10.0409,0.0151,0.113,0.7516,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,European Seabass,13.3591,0.2063,39.4048,21.2666,0.0439,0.328,1.5919,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Flatfish & Turbot,13.3591,1.763,46.7545,10.7689,0.1899,1.421,0.8061,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Gilthead Seabream,13.3591,0.4108,39.3559,15.442,0.0634,0.475,1.1559,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Herring, Sardines & Small Pelagics",13.3591,23.2065,25.4637,20.6278,4.787,35.833,1.5441,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Mackerel & Horse Mackerel,13.3591,18.914,24.6629,18.1241,3.428,25.66,1.3567,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Mussels, Oysters & Bivalves",13.3591,1.0904,15.6827,0.8419,0.0092,0.069,0.063,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Other Marine & Freshwater Finfish,13.3591,4.2711,124.4791,40.0578,1.7109,12.807,2.9985,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Pangasius, Tilapia & Freshwater Catfish",13.3591,1.3474,58.9094,19.6479,0.2647,1.982,1.4707,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Rainbow & Freshwater Trout,13.3591,5.253,21.1225,1.3941,0.0732,0.548,0.1044,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Sea Cucumber, Urchins & Invertebrates",13.3591,0.15,85.3506,11.2628,0.0169,0.126,0.8431,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,Shrimp & Prawns,13.3591,1.1052,22.211,2.0062,0.0222,0.166,0.1502,False
+Central & Eastern Europe,5. Balanced 4D Pareto-Optimal,"Squid, Cuttlefish & Octopus",13.3591,2.2517,12.7273,-0.7506,-0.0169,-0.127,-0.0562,True
+Northern Europe,1. Observed Baseline (2015–2024),Atlantic & Pacific Salmon,9.3287,41.1179,14.0066,4.5362,1.8652,19.994,0.4863,False
+Northern Europe,1. Observed Baseline (2015–2024),Bluefin Tuna & Major Tunas,9.3287,1.8805,13.2038,-2.5286,-0.0476,-0.51,-0.2711,True
+Northern Europe,1. Observed Baseline (2015–2024),"Cod, Hake, Pollock & Whitefish",9.3287,17.8331,22.5556,11.7154,2.0892,22.396,1.2558,False
+Northern Europe,1. Observed Baseline (2015–2024),"Crabs, Lobsters & Other Crustaceans",9.3287,0.523,15.4952,5.7469,0.0301,0.322,0.616,False
+Northern Europe,1. Observed Baseline (2015–2024),European Seabass,9.3287,0.5659,79.4097,24.6968,0.1397,1.498,2.6474,False
+Northern Europe,1. Observed Baseline (2015–2024),Flatfish & Turbot,9.3287,3.1466,11.6226,-0.2464,-0.0078,-0.083,-0.0264,True
+Northern Europe,1. Observed Baseline (2015–2024),Gilthead Seabream,9.3287,0.0561,99.4937,20.9863,0.0118,0.126,2.2496,False
+Northern Europe,1. Observed Baseline (2015–2024),"Herring, Sardines & Small Pelagics",9.3287,10.8398,25.8212,6.872,0.7449,7.985,0.7367,False
+Northern Europe,1. Observed Baseline (2015–2024),Mackerel & Horse Mackerel,9.3287,7.6452,35.7924,24.2592,1.8547,19.881,2.6005,False
+Northern Europe,1. Observed Baseline (2015–2024),"Mussels, Oysters & Bivalves",9.3287,0.4676,19.5579,10.8546,0.0508,0.544,1.1636,False
+Northern Europe,1. Observed Baseline (2015–2024),Other Marine & Freshwater Finfish,9.3287,4.821,128.6986,55.1675,2.6596,28.51,5.9137,False
+Northern Europe,1. Observed Baseline (2015–2024),"Pangasius, Tilapia & Freshwater Catfish",9.3287,0.2457,31.6188,7.5055,0.0184,0.198,0.8046,False
+Northern Europe,1. Observed Baseline (2015–2024),Rainbow & Freshwater Trout,9.3287,1.1459,27.0825,3.2497,0.0372,0.399,0.3484,False
+Northern Europe,1. Observed Baseline (2015–2024),"Sea Cucumber, Urchins & Invertebrates",9.3287,0.0343,145.3086,-18.888,-0.0065,-0.069,-2.0247,True
+Northern Europe,1. Observed Baseline (2015–2024),Shrimp & Prawns,9.3287,9.3228,13.9516,-1.3229,-0.1233,-1.322,-0.1418,True
+Northern Europe,1. Observed Baseline (2015–2024),"Squid, Cuttlefish & Octopus",9.3287,0.3546,25.8291,3.4444,0.0122,0.131,0.3692,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Atlantic & Pacific Salmon,8.9809,38.6509,14.0066,4.1742,1.6134,17.964,0.4648,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Bluefin Tuna & Major Tunas,8.9809,0.8462,13.2038,-2.7481,-0.0233,-0.259,-0.306,True
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Cod, Hake, Pollock & Whitefish",8.9809,14.4737,22.5556,12.6864,1.8362,20.445,1.4126,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Crabs, Lobsters & Other Crustaceans",8.9809,0.2353,15.4952,2.6151,0.0062,0.069,0.2912,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,European Seabass,8.9809,0.2546,79.4097,30.693,0.0782,0.87,3.4176,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Flatfish & Turbot,8.9809,3.5466,11.6226,1.1676,0.0414,0.461,0.13,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Gilthead Seabream,8.9809,0.15,99.4937,26.2123,0.0393,0.438,2.9187,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Herring, Sardines & Small Pelagics",8.9809,24.0,25.8212,13.9861,3.3567,37.375,1.5573,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Mackerel & Horse Mackerel,8.9809,6.4054,35.7924,23.7108,1.5188,16.911,2.6401,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Mussels, Oysters & Bivalves",8.9809,0.5237,19.5579,9.6578,0.0506,0.563,1.0754,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Other Marine & Freshwater Finfish,8.9809,2.1694,128.6986,20.1928,0.4381,4.878,2.2484,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Pangasius, Tilapia & Freshwater Catfish",8.9809,0.15,31.6188,7.1598,0.0107,0.12,0.7972,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,Rainbow & Freshwater Trout,8.9809,3.6459,27.0825,5.5108,0.2009,2.237,0.6136,False
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Sea Cucumber, Urchins & Invertebrates",8.9809,0.4343,145.3086,-13.8132,-0.06,-0.668,-1.5381,True
+Northern Europe,5. Balanced 4D Pareto-Optimal,Shrimp & Prawns,8.9809,4.1953,13.9516,-3.2865,-0.1379,-1.535,-0.3659,True
+Northern Europe,5. Balanced 4D Pareto-Optimal,"Squid, Cuttlefish & Octopus",8.9809,0.3187,25.8291,3.6847,0.0117,0.131,0.4103,False

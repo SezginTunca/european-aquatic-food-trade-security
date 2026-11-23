@@ -1,0 +1,25 @@
+Model,Estimator,Dependent_Variable,Parameter,Coefficient,Std_Error,Z_Statistic,P_Value,CI_95_Lower,CI_95_Upper,Incidence_Rate_Ratio_IRR
+Model 1: All Hazards,"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_All,Is_Extra_European_int,1.0919,0.3303,3.305,0.000949,0.4444,1.7393,2.9798
+Model 1: All Hazards,"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_All,TL_Centered_3p5,-1.1474,0.3674,-3.123,0.001788,-1.8674,-0.4274,0.3175
+Model 1: All Hazards,"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_All,Is_Extra_European_int:TL_Centered_3p5,0.8169,0.3803,2.148,0.031695,0.0716,1.5623,2.2636
+Model 1: All Hazards,"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_All,Is_Extra_European_int,1.0748,0.2952,3.642,0.000271,0.4963,1.6534,2.9295
+Model 1: All Hazards,"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_All,TL_Centered_3p5,-1.0641,0.3762,-2.828,0.004681,-1.8015,-0.3266,0.345
+Model 1: All Hazards,"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_All,Is_Extra_European_int:TL_Centered_3p5,0.7469,0.3889,1.92,0.054798,-0.0154,1.5091,2.1104
+Model 2: Heavy Metals (H5b),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Metals,Is_Extra_European_int,3.3728,0.5417,6.227,0.0,2.3111,4.4345,29.1608
+Model 2: Heavy Metals (H5b),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Metals,TL_Centered_3p5,5.3608,0.6966,7.696,0.0,3.9955,6.7262,212.9007
+Model 2: Heavy Metals (H5b),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Metals,Is_Extra_European_int:TL_Centered_3p5,-5.3213,0.7442,-7.151,0.0,-6.7799,-3.8628,0.0049
+Model 2: Heavy Metals (H5b),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Metals,Is_Extra_European_int,3.3245,0.5488,6.058,0.0,2.2488,4.4001,27.7843
+Model 2: Heavy Metals (H5b),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Metals,TL_Centered_3p5,5.1634,0.7361,7.014,0.0,3.7206,6.6063,174.7632
+Model 2: Heavy Metals (H5b),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Metals,Is_Extra_European_int:TL_Centered_3p5,-5.1166,0.7899,-6.478,0.0,-6.6649,-3.5684,0.006
+Model 3: Veterinary Residues (H5a),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Residues,Is_Extra_European_int,1.8013,0.281,6.411,0.0,1.2505,2.352,6.0572
+Model 3: Veterinary Residues (H5a),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Residues,TL_Centered_3p5,-0.9487,0.2061,-4.603,4e-06,-1.3527,-0.5448,0.3872
+Model 3: Veterinary Residues (H5a),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Residues,Is_Extra_European_int:TL_Centered_3p5,-0.3254,0.2523,-1.29,0.19704,-0.8199,0.169,0.7222
+Model 3: Veterinary Residues (H5a),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Residues,Is_Extra_European_int,1.811,0.2801,6.465,0.0,1.262,2.36,6.1166
+Model 3: Veterinary Residues (H5a),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Residues,TL_Centered_3p5,-0.9413,0.207,-4.548,5e-06,-1.347,-0.5356,0.3901
+Model 3: Veterinary Residues (H5a),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Residues,Is_Extra_European_int:TL_Centered_3p5,-0.4122,0.2609,-1.58,0.114132,-0.9236,0.0992,0.6622
+Model 4: Microbial Pathogens (H5c),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Microbial,Is_Extra_European_int,0.1706,0.4061,0.42,0.674446,-0.6253,0.9664,1.186
+Model 4: Microbial Pathogens (H5c),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Microbial,TL_Centered_3p5,-1.9389,0.217,-8.934,0.0,-2.3643,-1.5135,0.1439
+Model 4: Microbial Pathogens (H5c),"Poisson GLM (Offset, Dyad-Clustered SE)",Notifications_Microbial,Is_Extra_European_int:TL_Centered_3p5,1.0668,0.3827,2.787,0.005313,0.3167,1.8169,2.9061
+Model 4: Microbial Pathogens (H5c),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Microbial,Is_Extra_European_int,0.0675,0.4076,0.166,0.868447,-0.7314,0.8664,1.0698
+Model 4: Microbial Pathogens (H5c),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Microbial,TL_Centered_3p5,-1.9283,0.2275,-8.475,0.0,-2.3743,-1.4824,0.1454
+Model 4: Microbial Pathogens (H5c),"Negative Binomial GLM (alpha=1.0, Dyad-Clustered SE)",Notifications_Microbial,Is_Extra_European_int:TL_Centered_3p5,1.0766,0.3913,2.751,0.005938,0.3096,1.8437,2.9348

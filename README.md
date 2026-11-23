@@ -6,10 +6,10 @@
 
 This repository contains the complete empirical replication pipeline, econometric models, machine learning architectures, and high-resolution figure generation scripts for the study:
 
-> **Continental Trade Specialization Sustains European Aquatic Food Security Beyond Local Ecological Boundaries**  
+> **Rebalancing Seafood Trade Portfolios Strengthens European Supply Stability and Reduces Ecological and Safety Risks**  
 > **Author:** Sezgin Tunca  
 > *Frontiers in Sustainable Food Systems* (2026)  
-> **Zenodo Archive:** [https://zenodo.org/uploads/24085138](https://zenodo.org/uploads/24085138) (DOI: `10.5281/zenodo.24085138`)  
+> **Zenodo Archive:** [https://zenodo.org/records/24085138](https://zenodo.org/records/24085138) (DOI: `10.5281/zenodo.24085138`)  
 > **GitHub Repository:** [https://github.com/SezginTunca/european-aquatic-food-trade-security](https://github.com/SezginTunca/european-aquatic-food-trade-security)
 
 ---
@@ -59,7 +59,10 @@ european-aquatic-food-trade-security/
 │   ├── Table_Top20_Partner_Sourcing_Matrix.csv
 │   ├── Table_Opt1_Species_Model_Parameters.csv
 │   ├── ...
-│   └── Table_Opt8_Supplier_Archetype_Correlation_and_Shares.csv
+│   ├── Table_Opt8_Supplier_Archetype_Correlation_and_Shares.csv
+│   ├── Table_Opt9_Euler_Marginal_Risk_Contributions.csv
+│   ├── Table_Opt10_KKT_Envelope_Dual_Comparison.csv
+│   └── Table_Opt11_OU_SDE_Continuous_Time_Persistence.csv
 ├── figures/                 <- Output directory for publication figures (600 DPI PNG & vector PDF)
 └── scripts/                 <- Sequenced, modular analysis and visualization scripts (01-14)
 ```
@@ -76,26 +79,29 @@ Each analysis step is encapsulated in an independent, ordered script:
 | [`02_compute_eu_econometric_indices.py`](scripts/02_compute_eu_econometric_indices.py) | Calculates sovereign Balassa RCA, Grubel-Lloyd / GHM intra-industry trade shares, unit values, and Herfindahl-Hirschman concentration (HHI). |
 | [`03_network_centrality_and_modularity.py`](scripts/03_network_centrality_and_modularity.py) | Bilateral network graph construction, Louvain community modularity, Hub/Inflow centrality, and regional clustering. |
 | [`04_advanced_ml_gravity_and_simulations.py`](scripts/04_advanced_ml_gravity_and_simulations.py) | Trains structural PPML and gradient-boosted gravity models (XGBoost, Random Forest) with TreeSHAP interpretability and decadal shock simulations. |
-| [`05_hazard_notifications.py`](scripts/05_hazard_notifications.py) | Models European Commission RASFF food safety notifications via Poisson and negative binomial GLMs across species and trophic levels. |
+| [`05_hazard_notifications.py`](scripts/05_hazard_notifications.py) | Models European Commission RASFF food safety notifications via additive and centered cross-partial interaction Poisson and negative binomial GLMs across species and trophic levels. |
 | [`06_consumer_access.py`](scripts/06_consumer_access.py) | Two-stage regression of national per-capita aquatic food consumption on import dependency, price stability, and GDP per capita. |
 | [`07_harvest_pressure.py`](scripts/07_harvest_pressure.py) | Quantifies displaced marine primary harvest pressure, live-weight equivalents (LWE), and sovereign autarky deficits. |
 | [`08_nutrient_supply.py`](scripts/08_nutrient_supply.py) | Computes digestible aquatic protein and long-chain omega-3 (EPA+DHA) density delivered per consumer dollar across species. |
 | [`09_partner_matrix.py`](scripts/09_partner_matrix.py) | Computes the top 20 extra-European partner sourcing matrix and sovereign dependency indices. |
 | [`10_extra_european_gravity.py`](scripts/10_extra_european_gravity.py) | Structural PPML gravity estimation restricted to extra-European trade corridors (Norway, Iceland, China, Ecuador, etc.). |
 | [`11_mirror_check.py`](scripts/11_mirror_check.py) | Verifies BACI CIF/FOB mirror trade discrepancy ratios to validate customs reporting consistency. |
-| [`12_markowitz_pareto_portfolio_optimization.py`](scripts/12_markowitz_pareto_portfolio_optimization.py) | Solves constrained Markowitz and Pareto frontiers across 16 species and 8 supplier archetypes, calculating Karush-Kuhn-Tucker (KKT) shadow prices. |
-| [`13_generate_main_publication_figures.py`](scripts/13_generate_main_publication_figures.py) | Generates all 8 advanced multi-panel main publication figures (Figures 1–8) at 600 DPI publication standards with Okabe-Ito colorblind palettes. |
-| [`14_generate_supplementary_figures.py`](scripts/14_generate_supplementary_figures.py) | Generates all 12 supplementary figures (Figures S1–S12) including sensitivity sweeps, diagnostics, and spatial partner matrices. |
+| [`12a_species_portfolio_optimization_engine.py`](scripts/12a_species_portfolio_optimization_engine.py) | Core analytical-Jacobian SLSQP quadratic programming engine across 16 edible species groups, 6 regional aggregates, and 32 sovereign nations (`Tables Opt1–Opt11`, including Euler marginal risk contributions, instantaneous vs. finite-arc KKT shadow prices, and continuous-time Ornstein-Uhlenbeck SDE / Matrix Lyapunov horizon persistence). |
+| [`12_markowitz_pareto_portfolio_optimization.py`](scripts/12_markowitz_pareto_portfolio_optimization.py) | Orchestrates the 16-species and 8-supplier-profile Markowitz-Pareto frontiers and generates Main Figure 9 and Supplementary Figures S11–S12 at 600 DPI. |
+| [`13_generate_main_publication_figures.py`](scripts/13_generate_main_publication_figures.py) | Generates multi-panel main publication figures (Figures 1–8) at 600 DPI publication standards with Okabe-Ito colorblind palettes. |
+| [`14_generate_supplementary_figures.py`](scripts/14_generate_supplementary_figures.py) | Generates supplementary diagnostic figures (Figures S1–S10) including sensitivity sweeps, TreeSHAP attributions, and spatial partner matrices. |
 
 ---
 
 ## 4. Installation & Environment Setup
 
 ### Prerequisites
+
 - Python 3.10 or higher
 - Git
 
 ### Setup
+
 Clone the repository and install dependencies using `pip` or `uv`:
 
 ```bash
@@ -116,18 +122,23 @@ pip install -r requirements.txt
 ## 5. Replication Instructions
 
 ### Option A: Immediate Figure & Optimization Replication (Pre-computed Tables)
+
 The repository includes all pre-computed analytical summary tables in `tables/`, allowing complete replication of all manuscript figures and portfolio optimizations without requiring 100+ GB of raw bilateral customs microdata:
 
 ```bash
 # Execute portfolio optimizations and render all main & supplementary figures:
 ./run_all.sh --figures
 ```
+
 Outputs will be saved directly into `figures/` (as 600 DPI `.png` and publication-ready vector `.pdf`) and `tables/`.
 
 ### Option B: Full Pipeline from Raw Microdata
+
 To replicate the full econometric and machine learning pipeline from raw statistical records:
+
 1. Download raw UN Comtrade and FAO microdata files as specified in [`data/README.md`](data/README.md) and place them into `data/raw/`.
 2. Run the master orchestrator:
+
 ```bash
 ./run_all.sh --all
 ```
@@ -155,7 +166,7 @@ If you use this codebase, empirical methodology, or analytical matrices in your 
 ```bibtex
 @article{tunca2026continental,
   author    = {Tunca, Sezgin},
-  title     = {Continental Trade Specialization Sustains European Aquatic Food Security Beyond Local Ecological Boundaries},
+  title     = {Rebalancing Seafood Trade Portfolios Strengthens European Supply Stability and Reduces Ecological and Safety Risks},
   journal   = {Frontiers in Sustainable Food Systems},
   year      = {2026},
   doi       = {10.5281/zenodo.24085138},

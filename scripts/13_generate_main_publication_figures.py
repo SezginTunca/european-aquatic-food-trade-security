@@ -4,7 +4,7 @@ scripts/13_generate_main_publication_figures.py
 ===============================================
 Comprehensive generation script for all 9 Main Publication Figures:
 - Figure 1: Comprehensive Conceptual Framework Plate (Quadripartite Architecture + 3 Policy Pillars)
-- Figure 2: Macroeconomic Transition, Quality Decomposition & Structural Scissors (6 Panels, 2x3)
+- Figure 2: Macroeconomic Transition, Quality Decomposition & Unit-Value Divergence (6 Panels, 2x3)
 - Figure 3: Quadripartite Value-Addition Architecture & Three-Stage Processing Corridors (6 Panels, 2x3)
 - Figure 4: Sovereign Trophic Footprints, Species Pricing Ladders & Specialization (6 Panels, 2x3)
 - Figure 5: Spatially Explicit 8-Subchart Blue Food Trade Flow Atlas (4x2 Grid)
@@ -186,7 +186,7 @@ def plot_figure_1():
     t3_text = (
         "• Primary Anchors: Poland ($34.5B exports, $41.4B imports), Baltic States (Lithuania, Latvia, Estonia), Denmark\n"
         "• Industrial Processing: Automated filleting, smoking, portion packaging, breaded products, and ready meals\n"
-        "• Value Addition Tiers: Raw inputs ($6.44–$7.20 / kg) → Finished products ($16.50–$18.50 / kg) [+124% Industrial Markup]\n"
+        "• Value Addition Tiers: Raw inputs ($6.44–$7.20 / kg) → Finished products ($16.50–$18.50 / kg) [+124% Processing Price Differential]\n"
         "• Trade Structure: Overwhelmingly Vertical Intra-Industry Trade (74.8% share) supplying Western European retail"
     )
     ax.text(4.0, 49.0, t3_text, ha="left", va="center", fontsize=9.9, color=C_T3_TEXT, linespacing=1.48)
@@ -194,7 +194,7 @@ def plot_figure_1():
     # Center Connector Tier 3 -> Tier 4
     ax.annotate("", xy=(50, 39.2), xytext=(50, 42.3),
                 arrowprops=dict(arrowstyle="-|>", color="#EA580C", lw=3.0, mutation_scale=15), zorder=1)
-    ax.text(50, 40.8, "Finished Smoked & Portioned Seafood (+124% Processing Markup, $15.16–$18.50 / kg)",
+    ax.text(50, 40.8, "Finished Smoked & Portioned Seafood (+124% Processing Price Premium, $15.16–$18.50 / kg)",
             color="#C2410C", fontsize=9.8, ha="center", va="center", fontweight="bold", zorder=5,
             bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#EA580C", lw=0.8, alpha=0.98))
 
@@ -283,7 +283,7 @@ def plot_figure_1():
 
 
 # =============================================================================
-# FIGURE 2: MACROECONOMIC TRANSITION & SCISSORS (6 Panels, 2x3)
+# FIGURE 2: MACROECONOMIC TRANSITION & UNIT-VALUE DIVERGENCE (6 Panels, 2x3)
 # =============================================================================
 def plot_figure_2():
     print("[*] Generating Figure 2 (6 Panels)...")
@@ -440,7 +440,7 @@ def plot_figure_2():
     ax_e.text(2007, 15.5, 'Nordic Structural Surplus (+)', color='#0072B2', fontsize=9.2, fontweight='bold')
     ax_e.text(2005, -12.2, 'Western Consumer Deficit (-)', color='#D55E00', fontsize=9.2, fontweight='bold')
 
-    # (f) Processing Premium & Terms-of-Trade Scissors
+    # (f) Processing Premium & Unit-Value Divergence
     ax_f = axes[1, 2]
     df_scissors = pd.read_csv(os.path.join(TABLES_DIR, "Table_1B_Processing_Premium_Scissors_1988_2024.csv"))
     yr_sc = df_scissors['Year'].values
@@ -455,10 +455,10 @@ def plot_figure_2():
     ax_f.set_ylim(0, 10.2)
     ax_f.set_xlabel('Year')
     ax_f.set_ylabel('Realized Unit Value (US Dollars / kg)')
-    ax_f.set_title('(f) Value-Added Processing Premium Scissors', loc='left', fontweight='bold')
+    ax_f.set_title('(f) Processed vs. Raw Unit-Value Divergence', loc='left', fontweight='bold')
     ax_f.legend(loc='upper left', frameon=False, fontsize=9.0)
     ax_f.grid(True, ls=':', alpha=0.4)
-    ax_f.text(2011, 7.6, 'Processing Markup (2024):\n+US $2.73 / kg (+49.1%)', fontsize=9.0, fontweight='bold', color='#15803D', ha='center',
+    ax_f.text(2011, 7.6, 'Processing Premium (2024):\n+US $2.73 / kg (+49.1%)', fontsize=9.0, fontweight='bold', color='#15803D', ha='center',
               bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#86EFAC", lw=0.7, alpha=0.95))
 
     save_dual_figure(fig, "Figure_2")
@@ -501,7 +501,7 @@ def plot_figure_3():
     cb = plt.colorbar(im, ax=ax_a, fraction=0.042, pad=0.03)
     cb.set_label('Bilateral Turnover (Billion US Dollars)', fontsize=9.5)
 
-    # (b) Cross-Tier Functional Pricing Asymmetries & Markups
+    # (b) Cross-Tier Functional Pricing Asymmetries & Unit-Value Differentials
     ax_b = axes[0, 1]
     tier_labels = ['Tier 1:\nArctic Core', 'Tier 2:\nMediterranean', 'Tier 3:\nEastern Processing', 'Tier 4:\nWestern Markets']
     uv_exp = [7.12, 5.85, 15.16, 8.42]
@@ -516,7 +516,7 @@ def plot_figure_3():
     ax_b.set_xticks(x)
     ax_b.set_xticklabels(tier_labels, rotation=18, ha='right', fontsize=9.2)
     ax_b.set_ylabel('Realized Unit Value (US Dollars / kg)')
-    ax_b.set_title('(b) Cross-Tier Pricing Asymmetries & Markups', loc='left', fontweight='bold')
+    ax_b.set_title('(b) Cross-Tier Unit-Value Differentials', loc='left', fontweight='bold')
     ax_b.set_ylim(0, 19)
     ax_b.legend(loc='upper left', frameon=False, fontsize=9.2)
     ax_b.grid(True, axis='y', ls=':', alpha=0.4)
@@ -543,7 +543,7 @@ def plot_figure_3():
     ax_c.set_ylim(0, 22)
     ax_c.grid(True, ls=':', alpha=0.4)
 
-    ax_c.text(0.65, 11.2, '+135.4% Industrial Processing Markup\n(Filleting, Smoking & Portion Packaging)', ha='center', fontsize=8.8,
+    ax_c.text(0.65, 11.2, '+135.4% Processing Price Premium\n(Filleting, Smoking & Portion Packaging)', ha='center', fontsize=8.8,
               fontweight='bold', color='#0369A1', bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#38BDF8", lw=0.6))
     for i, p in enumerate(prices_c):
         ax_c.text(i, p + 0.8, f"US ${p:.2f} / kg", ha='center', fontsize=9.2, fontweight='bold', color='#0F172A')
@@ -564,7 +564,7 @@ def plot_figure_3():
     ax_d.set_ylim(0, 14)
     ax_d.grid(True, ls=':', alpha=0.4)
 
-    ax_d.text(0.65, 7.2, '+42.7% Logistics Markup\n(Chilled Road & Ferry Transit)', ha='center', fontsize=8.8,
+    ax_d.text(0.65, 7.2, '+42.7% Distribution Price Differential\n(Chilled Road & Ferry Transit)', ha='center', fontsize=8.8,
               fontweight='bold', color='#0F766E', bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#2DD4BF", lw=0.6))
     for i, p in enumerate(prices_d):
         ax_d.text(i, p + 0.6, f"US ${p:.2f} / kg", ha='center', fontsize=9.2, fontweight='bold', color='#0F172A')
@@ -585,7 +585,7 @@ def plot_figure_3():
     ax_e.set_ylim(0, 11)
     ax_e.grid(True, ls=':', alpha=0.4)
 
-    ax_e.text(0.65, 4.0, '+193.0% Secondary Markup\n(Canning, Breaded & Curing)', ha='center', fontsize=8.8,
+    ax_e.text(0.65, 4.0, '+193.0% Processing Price Premium\n(Canning, Breaded & Curing)', ha='center', fontsize=8.8,
               fontweight='bold', color='#B45309', bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#FCD34D", lw=0.6))
     for i, p in enumerate(prices_e):
         ax_e.text(i, p + 0.5, f"US ${p:.2f} / kg", ha='center', fontsize=9.2, fontweight='bold', color='#0F172A')
@@ -859,9 +859,19 @@ def plot_figure_5():
     aspect = w / h
 
     fig_w = 14.0
-    fig_h = fig_w * (2.0 / aspect)
+    grid_w_in = 0.990 * fig_w
+    grid_h_in = 4.0 * (0.5 * grid_w_in / aspect)
+    leg_h_in = 1.02
+    gap_in = 0.08
+    pad_top_in = 0.08
+    pad_bot_in = 0.08
+    fig_h = pad_bot_in + leg_h_in + gap_in + grid_h_in + pad_top_in
     fig, axes = plt.subplots(4, 2, figsize=(fig_w, fig_h), dpi=600)
-    plt.subplots_adjust(wspace=0.0, hspace=0.0, left=0.005, right=0.995, top=0.995, bottom=0.005)
+    plt.subplots_adjust(
+        wspace=0.0, hspace=0.0, left=0.005, right=0.995,
+        top=1.0 - (pad_top_in / fig_h),
+        bottom=(pad_bot_in + leg_h_in + gap_in) / fig_h
+    )
 
     def draw_basemap(ax, title_text, panel_letter):
         ax.set_facecolor('#F0F4F8')
@@ -1181,6 +1191,58 @@ def plot_figure_5():
                   bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#94A3B8", lw=0.5, alpha=0.90))
 
     draw_flow_legend(ax_h, [15, 35, 70], main_col_h, unit="Billion USD", max_scale=70.0)
+
+    # Shared Bottom Basemap Choropleth & Maritime Node Legend Strip
+    from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
+    leg_ax = fig.add_axes([0.005, pad_bot_in / fig_h, 0.990, leg_h_in / fig_h])
+    leg_ax.set_facecolor('#FFFFFF')
+    leg_ax.set_xlim(0.0, 1.0)
+    leg_ax.set_ylim(0.0, 1.0)
+    leg_ax.set_xticks([])
+    leg_ax.set_yticks([])
+    for sp_leg in leg_ax.spines.values():
+        sp_leg.set_edgecolor('#64748B')
+        sp_leg.set_linewidth(0.8)
+        sp_leg.set_visible(True)
+
+    leg_ax.text(
+        0.50, 0.80,
+        "Basemap Country Choropleth: Sovereign Cumulative Net Seafood Trade Value Balance (Exports − Imports, 1988–2025) & Maritime Nodes",
+        ha='center', va='center', fontsize=10.2, fontweight='bold', color='#0F172A'
+    )
+    leg_ax.plot([0.015, 0.985], [0.63, 0.63], color='#CBD5E1', lw=0.7)
+
+    row1_handles = [
+        Patch(facecolor='#A7F3D0', edgecolor='#059669', linewidth=1.1, label='Major Net Exporter (≥ +5.0 Billion USD)'),
+        Patch(facecolor='#D1FAE5', edgecolor='#10B981', linewidth=1.1, label='Moderate Net Exporter (0 to +5.0 Billion USD)'),
+        Patch(facecolor='#FEE2E2', edgecolor='#F87171', linewidth=1.1, label='Moderate Net Importer (−10.0 to 0 Billion USD)'),
+        Patch(facecolor='#FECACA', edgecolor='#DC2626', linewidth=1.1, label='Major Net Importer (< −10.0 Billion USD)'),
+    ]
+    row2_handles = [
+        Patch(facecolor='#F1F5F9', edgecolor='#CBD5E1', linewidth=1.1, label='Non-Focal External Territory'),
+        Line2D([0], [0], marker='o', color='none', markerfacecolor='#0F172A', markeredgecolor='white',
+               markeredgewidth=0.9, markersize=7.5, label='Port / Logistics Hub'),
+        Line2D([0], [0], marker='o', color='none', markerfacecolor='#475569', markeredgecolor='none',
+               markersize=5.5, label='Maritime Strait Chokepoint'),
+    ]
+    leg1 = leg_ax.legend(
+        handles=row1_handles, loc='center', bbox_to_anchor=(0.50, 0.43), ncol=4,
+        frameon=False, fontsize=9.5, handlelength=1.6, handleheight=1.0, columnspacing=1.8, handletextpad=0.55
+    )
+    for txt in leg1.get_texts():
+        txt.set_color('#1E293B')
+        txt.set_fontweight('bold')
+    leg_ax.add_artist(leg1)
+
+    leg2 = leg_ax.legend(
+        handles=row2_handles, loc='center', bbox_to_anchor=(0.50, 0.16), ncol=3,
+        frameon=False, fontsize=9.5, handlelength=1.6, handleheight=1.0, columnspacing=2.4, handletextpad=0.55
+    )
+    for txt in leg2.get_texts():
+        txt.set_color('#334155')
+        txt.set_fontweight('bold')
+
     save_dual_figure(fig, "Figure_5")
 
 
@@ -1280,22 +1342,38 @@ def plot_figure_6():
     for i, v in enumerate(df_a4_sort['Rate_per_100kt']):
         ax_c.text(v + 0.12, i, f"{v:.2f}", va='center', fontsize=9.5, fontweight='bold')
 
-    # (d) Econometric Poisson GLM Forest Plot
+    # (d) Paired Exposure-Adjusted Hazard Rate Forest Plot (Baseline vs. Overdispersion Sensitivity)
     ax_d = axes[1, 0]
-    df_glm = df_a2[df_a2['Variable'] != 'Intercept'].copy()
+    df_glm = df_a2[df_a2['Variable'] != 'Intercept'].reset_index(drop=True)
+    df_nb = df_a5[df_a5['Variable'] != 'Intercept'].reset_index(drop=True)
     y_glm = np.arange(len(df_glm))[::-1]
-    
+
     ax_d.axvline(1.0, color='#94A3B8', ls='--', lw=1.0)
-    for i, (_, row) in enumerate(df_glm.iterrows()):
+    for i in range(len(df_glm)):
+        row_p = df_glm.iloc[i]
+        row_nb = df_nb.iloc[i]
         idx = y_glm[i]
-        irr = row['Incidence_Rate_Ratio_IRR']
-        ci_lo_irr = np.exp(row['CI_95_Lower'])
-        ci_hi_irr = np.exp(row['CI_95_Upper'])
-        ci_lo_disp = max(ci_lo_irr, 0.05)
-        ci_hi_disp = min(ci_hi_irr, 10.0)
-        ax_d.plot([ci_lo_disp, ci_hi_disp], [idx, idx], color='#0F172A', lw=1.4)
-        ax_d.scatter(irr, idx, color='#0284C7', s=45, zorder=4)
-        ax_d.text(ci_hi_disp + 0.20, idx, f"{irr:.2f} [{ci_lo_irr:.2f}–{ci_hi_irr:.2f}]", va='center', fontsize=8.8, fontweight='bold')
+
+        irr_p = row_p['Incidence_Rate_Ratio_IRR']
+        lo_p, hi_p = np.exp(row_p['CI_95_Lower']), np.exp(row_p['CI_95_Upper'])
+        lo_p_d, hi_p_d = max(lo_p, 0.05), min(hi_p, 10.0)
+
+        irr_n = row_nb['Incidence_Rate_Ratio_IRR']
+        lo_n, hi_n = np.exp(row_nb['CI_95_Lower']), np.exp(row_nb['CI_95_Upper'])
+        lo_n_d, hi_n_d = max(lo_n, 0.05), min(hi_n, 10.0)
+
+        ax_d.plot([lo_p_d, hi_p_d], [idx + 0.16, idx + 0.16], color='#0F172A', lw=1.3)
+        ax_d.scatter(irr_p, idx + 0.16, color='#0284C7', marker='o', s=34, zorder=4,
+                     label='Poisson Baseline' if i == 0 else '')
+        ax_d.plot([lo_n_d, hi_n_d], [idx - 0.16, idx - 0.16], color='#0D9488', lw=1.3)
+        ax_d.scatter(irr_n, idx - 0.16, color='#0D9488', marker='D', s=28, zorder=4,
+                     label='Negative Binomial Sensitivity' if i == 0 else '')
+
+        x_txt = max(hi_p_d, hi_n_d) + 0.25
+        ax_d.text(x_txt, idx + 0.16, f"P: {irr_p:.2f} [{lo_p:.2f}–{hi_p:.2f}]",
+                  va='center', fontsize=7.6, fontweight='bold', color='#0369A1')
+        ax_d.text(x_txt, idx - 0.16, f"NB: {irr_n:.2f} [{lo_n:.2f}–{hi_n:.2f}]",
+                  va='center', fontsize=7.6, fontweight='bold', color='#0F766E')
 
     clean_terms = []
     for _, row in df_glm.iterrows():
@@ -1304,10 +1382,12 @@ def plot_figure_6():
         clean_terms.append(f"{m_name}: {v_name}")
 
     ax_d.set_yticks(y_glm)
-    ax_d.set_yticklabels(clean_terms, fontsize=9.0)
-    ax_d.set_xlabel('Incidence Rate Ratio (Poisson Regression, 95% Confidence Interval)')
-    ax_d.set_title('(d) Poisson Rate Regression Forest Plot', loc='left', fontweight='bold')
-    ax_d.set_xlim(0, 14.5)
+    ax_d.set_yticklabels(clean_terms, fontsize=8.8)
+    ax_d.set_xlabel('Incidence Rate Ratio (95% Confidence Interval)')
+    ax_d.set_title('(d) Exposure-Adjusted Hazard Rate Forest Plot', loc='left', fontweight='bold')
+    ax_d.set_xlim(0, 16.0)
+    ax_d.set_ylim(-0.6, len(df_glm) - 0.4)
+    ax_d.legend(loc='lower right', frameon=True, facecolor='white', framealpha=0.92, edgecolor='#CBD5E1', fontsize=8.2)
     ax_d.grid(True, axis='x', ls=':', alpha=0.4)
 
     # (e) Sovereign Sourcing Volume vs Hazard Rate (Top 20 Partners)
@@ -1342,34 +1422,52 @@ def plot_figure_6():
             ax_e.text(vol[i] + dx, rate_p[i] + dy, country_name, fontsize=8.8, fontweight='bold', ha=ha)
     ax_e.set_ylim(0, 5.9)
 
-    # (f) Robustness: Negative Binomial Sensitivity Model
+    # (f) Origin x Trophic Level Cross-Partial Interactions
     ax_f = axes[1, 2]
-    df_nb = df_a5[df_a5['Variable'] != 'Intercept'].copy()
-    y_nb = np.arange(len(df_nb))[::-1]
+    df_a6 = pd.read_csv(os.path.join(TABLES_DIR, "Table_A6_Hazard_Cross_Partial_Interaction.csv"))
+    df_int_p = df_a6[(df_a6['Parameter'] == 'Is_Extra_European_int:TL_Centered_3p5') &
+                     (df_a6['Estimator'].str.contains('Poisson'))].reset_index(drop=True)
+    df_int_nb = df_a6[(df_a6['Parameter'] == 'Is_Extra_European_int:TL_Centered_3p5') &
+                      (df_a6['Estimator'].str.contains('Negative Binomial'))].reset_index(drop=True)
+    y_int = np.arange(len(df_int_p))[::-1]
 
-    ax_f.axvline(1.0, color='#94A3B8', ls='--', lw=1.0)
-    for i, (_, row) in enumerate(df_nb.iterrows()):
-        idx = y_nb[i]
-        irr = row['Incidence_Rate_Ratio_IRR']
-        ci_lo_irr = np.exp(row['CI_95_Lower'])
-        ci_hi_irr = np.exp(row['CI_95_Upper'])
-        ci_lo_disp = max(ci_lo_irr, 0.05)
-        ci_hi_disp = min(ci_hi_irr, 10.0)
-        ax_f.plot([ci_lo_disp, ci_hi_disp], [idx, idx], color='#0F172A', lw=1.4)
-        ax_f.scatter(irr, idx, color='#0D9488', s=45, zorder=4)
-        ax_f.text(ci_hi_disp + 0.20, idx, f"{irr:.2f} [{ci_lo_irr:.2f}–{ci_hi_irr:.2f}]", va='center', fontsize=8.6, fontweight='bold')
+    ax_f.axvline(0.0, color='#94A3B8', ls='--', lw=1.1, label='Slope Invariance (Zero Interaction)')
+    int_labels = []
+    for i in range(len(df_int_p)):
+        rp = df_int_p.iloc[i]
+        rn = df_int_nb.iloc[i]
+        idx = y_int[i]
 
-    clean_terms_nb = []
-    for _, row in df_nb.iterrows():
-        m_name = row['Model'].split(':')[1].split('(')[0].strip()
-        v_name = "Extra-EU Origin" if 'Extra' in row['Variable'] else "Trophic Level"
-        clean_terms_nb.append(f"{m_name}: {v_name}")
+        cp, lop, hip = rp['Coefficient'], rp['CI_95_Lower'], rp['CI_95_Upper']
+        cn, lon, hin = rn['Coefficient'], rn['CI_95_Lower'], rn['CI_95_Upper']
+        sig_p = '***' if rp['P_Value'] < 0.001 else '**' if rp['P_Value'] < 0.01 else '*' if rp['P_Value'] < 0.05 else ' ns'
+        sig_n = '***' if rn['P_Value'] < 0.001 else '**' if rn['P_Value'] < 0.01 else '*' if rn['P_Value'] < 0.05 else ' ns'
 
-    ax_f.set_yticks(y_nb)
-    ax_f.set_yticklabels(clean_terms_nb, fontsize=8.8)
-    ax_f.set_xlabel('Incidence Rate Ratio (Negative Binomial, 95% Confidence Interval)')
-    ax_f.set_title('(f) Overdispersion Sensitivity Forest Plot', loc='left', fontweight='bold')
-    ax_f.set_xlim(0, 14.5)
+        ax_f.plot([lop, hip], [idx + 0.14, idx + 0.14], color='#0F172A', lw=1.5)
+        ax_f.scatter(cp, idx + 0.14, color='#0284C7', marker='o', s=44, zorder=4,
+                     label='Poisson Baseline' if i == 0 else '')
+        ax_f.plot([lon, hin], [idx - 0.14, idx - 0.14], color='#0D9488', lw=1.5)
+        ax_f.scatter(cn, idx - 0.14, color='#0D9488', marker='D', s=36, zorder=4,
+                     label='Negative Binomial Sensitivity' if i == 0 else '')
+
+        x_txt = max(hip, hin) + 0.28
+        ax_f.text(x_txt, idx + 0.14, f"P: {cp:+.2f}{sig_p} [{lop:+.2f}, {hip:+.2f}]",
+                  va='center', fontsize=7.8, fontweight='bold', color='#0369A1',
+                  bbox=dict(boxstyle='square,pad=0.05', facecolor='white', edgecolor='none', alpha=0.85))
+        ax_f.text(x_txt, idx - 0.14, f"NB: {cn:+.2f}{sig_n} [{lon:+.2f}, {hin:+.2f}]",
+                  va='center', fontsize=7.8, fontweight='bold', color='#0F766E',
+                  bbox=dict(boxstyle='square,pad=0.05', facecolor='white', edgecolor='none', alpha=0.85))
+
+        m_lbl = rp['Model'].split(':')[1].split('(')[0].strip()
+        int_labels.append(m_lbl)
+
+    ax_f.set_yticks(y_int)
+    ax_f.set_yticklabels(int_labels, fontsize=9.2)
+    ax_f.set_xlabel('Origin × Trophic Interaction Log-Rate Coefficient (95% CI)')
+    ax_f.set_title('(f) Origin × Trophic Level Interaction Slopes', loc='left', fontweight='bold')
+    ax_f.set_xlim(-7.6, 8.0)
+    ax_f.set_ylim(-0.6, len(df_int_p) - 0.4)
+    ax_f.legend(loc='lower left', frameon=True, facecolor='white', framealpha=0.92, edgecolor='#CBD5E1', fontsize=8.0)
     ax_f.grid(True, axis='x', ls=':', alpha=0.4)
 
     save_dual_figure(fig, "Figure_6")
@@ -1716,45 +1814,28 @@ def plot_figure_8():
     ax_d.legend(lines_d1 + lines_d2, labels_d1 + labels_d2, loc='upper left', frameon=True, facecolor='white', framealpha=0.92, edgecolor='none', fontsize=8.4)
     ax_d.grid(True, axis='y', ls=':', alpha=0.4)
 
-    # (e) Regional Apparent Supply Sourcing Breakdown (2024)
+    # (e) Displaced Harvest Share of Domestic Catch (1990-2024)
     ax_e = axes[1, 1]
-    df_b_2024 = df_b[df_b['Year'] == 2024]
-    df_reg_sup_rows = []
-    for reg in ['Central & Eastern Europe', 'Western Europe', 'Southern Europe', 'Northern Europe']:
-        sub = df_b_2024[(df_b_2024['Macro_Region'] == reg) & (~df_b_2024['Country_ISO3'].isin(['ISL', 'NOR']))]
-        pop_tot = sub['Population'].sum()
-        c_cap = (sub['Capture_KG_Capita'] * sub['Population']).sum() / pop_tot
-        c_aqua = (sub['Aquaculture_KG_Capita'] * sub['Population']).sum() / pop_tot
-        c_intra = (np.clip(sub['Net_Intra_Imports_KG_Capita'], 0, None) * sub['Population']).sum() / pop_tot
-        c_extra = (np.clip(sub['Net_Extra_Imports_KG_Capita'], 0, None) * sub['Population']).sum() / pop_tot
-        df_reg_sup_rows.append({
-            'Macro_Region': reg,
-            'Capture_KG_Capita': c_cap,
-            'Aquaculture_KG_Capita': c_aqua,
-            'Net_Intra_Imports_KG_Capita': c_intra,
-            'Net_Extra_Imports_KG_Capita': c_extra
-        })
-    df_reg_sup = pd.DataFrame(df_reg_sup_rows)
-    y_e = np.arange(len(df_reg_sup))
-    h_e = 0.52
+    yrs_e = df_c['Year'].values
+    net_pct = df_c['Displaced_Harvest_Ratio_Central'].values * 100.0
+    net_lo = df_c['Displaced_Harvest_Ratio_Low'].values * 100.0
+    net_hi = df_c['Displaced_Harvest_Ratio_High'].values * 100.0
+    gross_pct = df_c['Gross_Displaced_Ratio_Central'].values * 100.0
 
-    c_cap = df_reg_sup['Capture_KG_Capita'].values
-    c_aqua = df_reg_sup['Aquaculture_KG_Capita'].values
-    c_intra = df_reg_sup['Net_Intra_Imports_KG_Capita'].values
-    c_extra = df_reg_sup['Net_Extra_Imports_KG_Capita'].values
+    ax_e.plot(yrs_e, gross_pct, color='#0072B2', lw=2.0, ls='--', label='Gross Displaced Ratio (87.9% in 2024)')
+    ax_e.plot(yrs_e, net_pct, color='#D55E00', lw=2.2, label='Net Displaced Ratio (41.9% in 2024)')
+    ax_e.fill_between(yrs_e, net_lo, net_hi, color='#D55E00', alpha=0.18, label='LWE Conversion Bounds [34.8%–49.6%]')
+    ax_e.scatter([2024, 2024], [gross_pct[-1], net_pct[-1]], color=['#0072B2', '#D55E00'], edgecolor='#0F172A', s=38, zorder=4)
+    ax_e.text(2023.4, gross_pct[-1] + 2.8, f"{gross_pct[-1]:.1f}%", ha='right', va='bottom', fontsize=9.0, fontweight='bold', color='#0072B2')
+    ax_e.text(2023.8, 52.0, f"{net_pct[-1]:.1f}%", ha='right', va='bottom', fontsize=9.0, fontweight='bold', color='#D55E00')
 
-    ax_e.barh(y_e, c_cap, h_e, label='Domestic Marine Capture', color='#0072B2', edgecolor='#0F172A', lw=0.5)
-    ax_e.barh(y_e, c_aqua, h_e, left=c_cap, label='Domestic Aquaculture', color='#009E73', edgecolor='#0F172A', lw=0.5)
-    ax_e.barh(y_e, c_intra, h_e, left=c_cap+c_aqua, label='Net Intra-European Imports', color='#E69F00', edgecolor='#0F172A', lw=0.5)
-    ax_e.barh(y_e, c_extra, h_e, left=c_cap+c_aqua+c_intra, label='Net Extra-European Imports', color='#D55E00', edgecolor='#0F172A', lw=0.5)
-
-    ax_e.set_yticks(y_e)
-    ax_e.set_yticklabels([m.replace('Central & Eastern Europe', 'Central &\nEastern Europe') for m in df_reg_sup['Macro_Region']], fontsize=9.6)
-    ax_e.set_xlabel('Per-Capita Apparent Supply (Kilograms per Capita / Year, 2024)')
-    ax_e.set_title('(e) Apparent Supply Sourcing Breakdown', loc='left', fontweight='bold')
-    ax_e.set_xlim(0, 48)
-    ax_e.legend(loc='lower right', frameon=False, fontsize=9.0)
-    ax_e.grid(True, axis='x', ls=':', alpha=0.4)
+    ax_e.set_xlim(1990, 2026)
+    ax_e.set_ylim(0, 102)
+    ax_e.set_xlabel('Year')
+    ax_e.set_ylabel('Displaced Harvest / Domestic Catch (%)')
+    ax_e.set_title('(e) Displaced Harvest Share of Domestic Catch', loc='left', fontweight='bold')
+    ax_e.legend(loc='upper left', frameon=False, fontsize=8.8)
+    ax_e.grid(True, ls=':', alpha=0.4)
 
     # (f) Sovereign Displaced Harvest Deficit per Capita
     ax_f = axes[1, 2]

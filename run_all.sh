@@ -18,15 +18,15 @@ MODE="${1:---all}"
 
 run_figures() {
     echo ""
-    echo ">>> Step 1/3: Running Markowitz-Pareto Portfolio Optimization (Script 12)..."
+    echo ">>> Step 1/3: Running Markowitz-Pareto Portfolio Optimization & Figures 9, S11, S12 (Script 12)..."
     python3 scripts/12_markowitz_pareto_portfolio_optimization.py
 
     echo ""
-    echo ">>> Step 2/3: Generating 8 Advanced Main Publication Figures (Script 13)..."
+    echo ">>> Step 2/3: Generating Main Publication Figures 1-8 (Script 13)..."
     python3 scripts/13_generate_main_publication_figures.py
 
     echo ""
-    echo ">>> Step 3/3: Generating 12 Supplementary Figures (Script 14)..."
+    echo ">>> Step 3/3: Generating Supplementary Figures S1-S10 (Script 14)..."
     python3 scripts/14_generate_supplementary_figures.py
 
     echo ""
