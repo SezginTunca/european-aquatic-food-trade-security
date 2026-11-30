@@ -804,19 +804,24 @@ def plot_figure_s8():
     ax_a.legend(loc='upper left', frameon=False, fontsize=8.2)
     ax_a.grid(True, ls=':', alpha=0.4)
 
-    # (b) Multi-Scenario Projection Zoom (2024-2035)
+    # (b) Multi-Scenario Decadal Projections (2024-2035, Table S5)
     ax_b = axes[0, 1]
     s1_med = df_proj['Climate_Shock_Scenario_USD_B'].values
     s2_med = df_proj['Border_Friction_Scenario_USD_B'].values
-    ax_b.plot(p_years, p_med, color='#111111', ls='--', lw=1.9, label='Baseline Projection ($125.00B in 2035)')
-    ax_b.plot(p_years, s2_med, color='#E69F00', lw=2.1, marker='o', markersize=4.0, label='Border Friction (+15% SPS: $116.06B)')
-    ax_b.plot(p_years, s1_med, color='#D55E00', lw=2.1, marker='s', markersize=4.0, label='Climate Shock (-25% Mariculture: $114.00B)')
-    ax_b.fill_between(p_years, s1_med, p_med, color='#D55E00', alpha=0.12, label='Projection Divergence Gap')
+    ax_b.plot(p_years, p_med, color='#111111', ls='--', lw=1.9, zorder=4,
+              label='Baseline Projection ($125.00B in 2035)')
+    ax_b.plot(p_years, s2_med, color='#E69F00', ls='-.', lw=1.9, marker='o', markersize=4.4,
+              markerfacecolor='white', markeredgecolor='#B45309', markeredgewidth=1.3, zorder=5,
+              label='SPS Border Resistance (-0.65%/yr: $116.06B)')
+    ax_b.plot(p_years, s1_med, color='#D55E00', ls='-', lw=2.1, marker='s', markersize=4.0, zorder=4,
+              label='Climate Quota Shock (-0.80%/yr: $114.00B)')
+    ax_b.fill_between(p_years, s1_med, p_med, color='#D55E00', alpha=0.11,
+                      label='Cumulative Contraction Envelope')
     ax_b.set_xlim(2024, 2035.5)
     ax_b.set_ylim(40, 132)
     ax_b.set_ylabel('Trade Turnover (Billion US Dollars)', fontsize=10.2)
-    ax_b.set_title('(b) Multi-Scenario Projection Zoom (2024–2035)', loc='left', fontsize=10.8, fontweight='bold')
-    ax_b.legend(loc='upper left', frameon=False, fontsize=8.1)
+    ax_b.set_title('(b) Multi-Scenario Decadal Projections (2024–2035)', loc='left', fontsize=10.8, fontweight='bold')
+    ax_b.legend(loc='upper left', frameon=False, fontsize=8.0)
     ax_b.grid(True, ls=':', alpha=0.4)
 
     # (c) Annual Turnover Contraction Relative to Baseline (2025-2035)
@@ -827,11 +832,11 @@ def plot_figure_s8():
     gap_bord = df_f['Border_Friction_Scenario_USD_B'].values - df_f['Turnover_USD_B_Median'].values
     bw = 0.38
     ax_c.bar(f_yrs - bw/2, gap_bord, width=bw, color='#E69F00', edgecolor='#111111', lw=0.6,
-             label=f'Border Friction (-8.94B in 2035; Cum: {gap_bord.sum():+.1f}B)')
+             label=f'SPS Border Resistance (-$8.94B in 2035; Cum: {gap_bord.sum():+.1f}B)')
     ax_c.bar(f_yrs + bw/2, gap_clim, width=bw, color='#D55E00', edgecolor='#111111', lw=0.6,
-             label=f'Climate Shock (-11.00B in 2035; Cum: {gap_clim.sum():+.1f}B)')
+             label=f'Climate Quota Shock (-$11.00B in 2035; Cum: {gap_clim.sum():+.1f}B)')
     ax_c.axhline(0, color='#111111', lw=0.9)
-    ax_c.text(2035.0, gap_clim[-1] - 0.35, f"{gap_clim[-1]:+.2f}B", ha='center', va='top', fontsize=8.4, fontweight='bold', color='#B45309')
+    ax_c.text(2035.0 + bw/2, gap_clim[-1] - 0.30, f"{gap_clim[-1]:+.2f}B", ha='center', va='top', fontsize=8.4, fontweight='bold', color='#B45309')
     ax_c.set_ylim(-13.2, 1.0)
     ax_c.set_xlim(2024.2, 2035.8)
     ax_c.set_ylabel('Annual Turnover Loss (Billion US Dollars)', fontsize=10.0)
