@@ -17,7 +17,7 @@ Sources:
 Outputs in data/derived/:
 1. eu_species_bilateral_panel.parquet (1988-2025 micro-panel for EU27+TUR+NOR reporters)
 2. eu_species_intra_panel.parquet (Pure Intra-European bilateral transactions)
-3. eu_commodity_sitc_panel_1962_2025.parquet (64-year longitudinal commodity panel)
+3. eu_commodity_sitc_panel_1962_2025.parquet (63-year longitudinal commodity panel, 1962-2024)
 4. eu_annual_country_macro_balance.csv (Annual country-level balances, volumes, unit values, NTR)
 5. eu_annual_species_trade.csv (Species-level turnover and pricing dynamics)
 6. eu_annual_processing_form_trade.csv (Processing form value-addition distribution)
@@ -41,9 +41,23 @@ TABLES_DIR = os.path.join(PROJECT_ROOT, "tables")
 os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(TABLES_DIR, exist_ok=True)
 
-# External sources
-SP_SOURCE_DIR = "/Users/sezgintunca/_Coding_local/25_Global_Seafood_Trade_Comtrade_Species/data/derived"
-CM_SOURCE_DIR = "/Users/sezgintunca/_Coding_local/25_Global_Seafood_Trade_Commodities/data/derived"
+# External source directories (override via environment variables for custom local layouts)
+SP_SOURCE_DIR = os.environ.get(
+    "SEAFOOD_SPECIES_SOURCE_DIR",
+    os.path.join(PROJECT_ROOT, "data", "raw", "comtrade_species"),
+)
+CM_SOURCE_DIR = os.environ.get(
+    "SEAFOOD_COMMODITY_SOURCE_DIR",
+    os.path.join(PROJECT_ROOT, "data", "raw", "comtrade_commodities"),
+)
+FAO_RAW_DIR = os.environ.get(
+    "FAO_DATA_DIR",
+    os.path.join(PROJECT_ROOT, "data", "raw", "fao"),
+)
+WTO_RAW_DIR = os.environ.get(
+    "WTO_DATA_DIR",
+    os.path.join(PROJECT_ROOT, "data", "raw", "wto"),
+)
 
 SP_PARQUET = os.path.join(SP_SOURCE_DIR, "master_global_bilateral_panel.parquet")
 CM_PARQUET = os.path.join(CM_SOURCE_DIR, "master_global_bilateral_sitc_panel_1962_2025.parquet")
@@ -329,7 +343,7 @@ def process_fao_consumption_data(focal_iso, name_lookup):
     print("=" * 80)
     t0 = time.time()
     
-    fao_parquet = "/Users/sezgintunca/_Coding_local/_Databases/FAO/raw_datasets/research_ready/country_annual_summary.parquet"
+    fao_parquet = os.path.join(FAO_RAW_DIR, "country_annual_summary.parquet")
     if os.path.exists(fao_parquet):
         print(f"[*] Reading FAO country annual summary: {fao_parquet}...")
         table = pq.read_table(fao_parquet)
@@ -361,7 +375,7 @@ def process_fao_consumption_data(focal_iso, name_lookup):
         print(f"[!] Warning: FAO dataset not found at {fao_parquet}.")
 
     # FAO Border Rejections
-    fao_br_parquet = "/Users/sezgintunca/_Coding_local/_Databases/FAO/raw_datasets/research_ready/border_rejections.parquet"
+    fao_br_parquet = os.path.join(FAO_RAW_DIR, "border_rejections.parquet")
     if os.path.exists(fao_br_parquet):
         print(f"[*] Reading FAO border rejections: {fao_br_parquet}...")
         df_br = pd.read_parquet(fao_br_parquet)
@@ -372,7 +386,7 @@ def process_fao_consumption_data(focal_iso, name_lookup):
         print(f"[*] Saved European border rejections: {out_br} ({len(df_br_eu):,} rows)")
         
     # FAO Primary Employment
-    fao_emp_parquet = "/Users/sezgintunca/_Coding_local/_Databases/FAO/raw_datasets/research_ready/employment_primary_sector.parquet"
+    fao_emp_parquet = os.path.join(FAO_RAW_DIR, "employment_primary_sector.parquet")
     if os.path.exists(fao_emp_parquet):
         print(f"[*] Reading FAO primary sector employment: {fao_emp_parquet}...")
         df_emp = pd.read_parquet(fao_emp_parquet)
@@ -390,9 +404,9 @@ def process_wto_tariff_data(focal_iso):
     print("=" * 80)
     t0 = time.time()
     
-    wto_mfn_csv = "/Users/sezgintunca/_Coding_local/_Databases/WTO_Workspace/data/wto_seafood_mfn_tariffs_multicountry_2015_2024.csv"
-    wto_pref_csv = "/Users/sezgintunca/_Coding_local/_Databases/WTO_Workspace/data/wto_seafood_bilateral_preferential_tariffs.csv"
-    wto_ntm_csv = "/Users/sezgintunca/_Coding_local/_Databases/WTO_Workspace/data/wto_seafood_eping_sps_tbt_notifications_all.csv"
+    wto_mfn_csv = os.path.join(WTO_RAW_DIR, "wto_seafood_mfn_tariffs_multicountry_2015_2024.csv")
+    wto_pref_csv = os.path.join(WTO_RAW_DIR, "wto_seafood_bilateral_preferential_tariffs.csv")
+    wto_ntm_csv = os.path.join(WTO_RAW_DIR, "wto_seafood_eping_sps_tbt_notifications_all.csv")
     
     if os.path.exists(wto_mfn_csv):
         print(f"[*] Processing WTO MFN tariffs: {wto_mfn_csv}...")

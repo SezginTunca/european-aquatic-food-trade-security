@@ -1,0 +1,18 @@
+Check_Type,Group,Notifications,Share_of_Total_Pct,Import_Volume_MMT,Rate_per_100kt,Residues_Rate_per_100kt,Microbial_Rate_per_100kt,Metals_Rate_per_100kt
+Regulatory_Regime_Split,Intra_EU27,914,38.34,37.691,2.425,0.122,1.0374,0.7402
+Regulatory_Regime_Split,NonEU_EFTA_EEA (NOR/ISL/CHE),20,0.84,18.08,0.1106,0.0055,0.0774,0.0055
+Regulatory_Regime_Split,Turkiye_CustomsUnion,13,0.55,1.183,1.0989,0.0845,0.4226,0.0
+Regulatory_Regime_Split,UK_Pre2021_SingleMarket,21,0.88,2.076,1.0115,0.289,0.5298,0.0482
+Regulatory_Regime_Split,UK_Post2021_BrexitBCP,10,0.42,2.193,0.456,0.1368,0.0912,0.0456
+Regulatory_Regime_Split,ExtraEU_RoW_ThirdCountry,1406,58.98,37.921,3.7077,0.5828,0.4905,0.53
+Matching_Audit_DyadSpeciesYear,Matched_PositiveVolume_Cell,1922,80.62,,,,,
+Matching_Audit_DyadSpeciesYear,Unmatched_PreClearance_or_GenericLabel,461,19.34,,,,,
+Matching_Audit_PairYear,Matched_PairYear,2265,95.01,,,,,
+Matching_Audit_PairYear,Unmatched_PairYear,118,4.95,,,,,
+Poisson_Sensitivity_PairYear,PairYear_NoImpFE_ExtraEU_IRR=2.489_p=0.00291_SE=0.3063,2265,95.01,99.144,2.4891,,,
+Poisson_Sensitivity_PairYear,PairYear_WithImpFE_ExtraEU_IRR=2.053_p=0.00310_SE=0.2431,2265,95.01,99.144,2.0529,,,
+EU27_Importer_Regime_Poisson_vs_IntraEU27,Is_NonEU_RoW_IRR=1.578_p=0.05969,2066,,88.528,1.5779,,,
+EU27_Importer_Regime_Poisson_vs_IntraEU27,Is_EFTA_IRR=0.058_p=0.00001,2066,,88.528,0.0579,,,
+EU27_Importer_Regime_Poisson_vs_IntraEU27,Is_TUR_IRR=0.463_p=0.12481,2066,,88.528,0.4628,,,
+EU27_Importer_Regime_Poisson_vs_IntraEU27,Is_UK_Pre21_IRR=0.485_p=0.05694,2066,,88.528,0.4851,,,
+EU27_Importer_Regime_Poisson_vs_IntraEU27,Is_UK_Post21_IRR=0.500_p=0.10003,2066,,88.528,0.5005,,,

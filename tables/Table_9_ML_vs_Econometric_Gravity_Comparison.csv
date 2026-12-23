@@ -1,5 +1,9 @@
-Model,Out_of_Sample_R2,RMSE,MAE,Pearson_r
-Baseline 1: Standard OLS Linear Gravity,0.04,3.338,2.7076,0.2046
-Baseline 2: Regularized Ridge Gravity,0.04,3.338,2.7076,0.2046
-Model 3: Random Forest Regressor,0.2762,2.8984,2.3156,0.5337
-Model 4: Extreme Gradient Boosting (XGBoost),0.2967,2.8571,2.2862,0.5556
+Feature_Set,Model,N_Train,N_Test,Out_of_Sample_R2,RMSE,MAE,Pearson_r
+With 6-Step Processing Ladder (14 features),OLS Linear Gravity,252104,128042,0.04,3.338,2.7076,0.2046
+With 6-Step Processing Ladder (14 features),Ridge Gravity (alpha=10),252104,128042,0.04,3.338,2.7076,0.2046
+With 6-Step Processing Ladder (14 features),"Random Forest (100 trees, d=14)",252104,128042,0.2764,2.8981,2.3156,0.5338
+With 6-Step Processing Ladder (14 features),"XGBoost (150 trees, lr=0.08, d=8)",252104,128042,0.2929,2.8649,2.2904,0.5524
+Without Processing Ladder (13 features),OLS Linear Gravity,252104,128042,0.04,3.338,2.7075,0.2046
+Without Processing Ladder (13 features),Ridge Gravity (alpha=10),252104,128042,0.04,3.338,2.7075,0.2046
+Without Processing Ladder (13 features),"Random Forest (100 trees, d=14)",252104,128042,0.233,2.9838,2.4004,0.489
+Without Processing Ladder (13 features),"XGBoost (150 trees, lr=0.08, d=8)",252104,128042,0.2349,2.98,2.4022,0.4943

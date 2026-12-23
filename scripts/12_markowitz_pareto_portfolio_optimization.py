@@ -6,7 +6,7 @@ Publication-grade 600 DPI PNG and TrueType vector PDF generation script for
 Constrained Multi-Objective Pareto and Markowitz Portfolio Optimization:
 
 1. Evaluates multi-objective species-supplier portfolios across 16 species groups
-   and 8 supplier archetypes under biosecurity, volatility, and budgetary constraints.
+   and 8 supplier profiles under notification-rate, volatility, volume-share, and nutritional constraints.
 2. Generates Main Figure 9 (2x3 6-panel master optimization synthesis plate):
    - Figure_9 / Figure_9_Multi_Objective_Pareto_and_Markowitz_Optimization
 3. Generates Supplementary Figure S11 (2x2 4-panel supplier archetype frontier & shock correlation plate):
@@ -535,7 +535,7 @@ def generate_figure_9(sp_params, df_bench, df_weights, df_pareto, df_shad):
     ax_d.yaxis.set_major_formatter(ticker.FuncFormatter(lambda y, _: f"{int(y):,}"))
     ax_d.yaxis.set_minor_formatter(ticker.NullFormatter())
     ax_d.set_title("(d) Species Micronutrient Delivery per US Dollar", fontweight='bold', loc='left', pad=8)
-    ax_d.set_xlabel("Digestible Protein per US Dollar (Grams per Dollar)", fontweight='bold')
+    ax_d.set_xlabel("Edible Protein per US Dollar (Grams per Dollar)", fontweight='bold')
     ax_d.set_ylabel("Omega-3 Fatty Acids per Dollar (Milligrams, Log Scale)", fontweight='bold')
     ax_d.grid(True, which='both', linestyle=':', alpha=0.42)
 
@@ -548,8 +548,8 @@ def generate_figure_9(sp_params, df_bench, df_weights, df_pareto, df_shad):
         'Wholesale\nUnit Cost',
         'Live-Weight\nMultiplier',
         'Displaced\nBiomass',
-        'Food-Safety\nHazard Rate',
-        'Daily Omega-3\nAvailability'
+        'Notification\nRate\n(per 100 kt)',
+        'Wholesale\nOmega-3\nAvailability'
     ]
     regimes_compare = [
         ('2. Minimum-Variance (Markowitz Stability)', 'Minimum-Variance', OKABE_ITO['blue']),
@@ -612,7 +612,7 @@ def generate_figure_9(sp_params, df_bench, df_weights, df_pareto, df_shad):
 
     ax_e.axhline(0, color='black', lw=1.1, zorder=5)
     ax_e.set_xticks(x_e)
-    ax_e.set_xticklabels(criteria_labels, fontsize=9.8, fontweight='bold')
+    ax_e.set_xticklabels(criteria_labels, fontsize=8.8, fontweight='bold')
     ax_e.set_ylim(-41.5, 43.0)
     ax_e.set_title("(e) Multi-Objective Percentage Changes Across Regimes", fontweight='bold', loc='left', pad=8)
     ax_e.set_ylabel("Change Relative to Observed Baseline (%)", fontweight='bold')
@@ -642,10 +642,10 @@ def generate_figure_9(sp_params, df_bench, df_weights, df_pareto, df_shad):
                    label='Ecological Footprint (-0.05 Live-Weight Multiplier)')
     b3 = ax_f.barh(y_f + 0.5 * h_f, sh_sub['Annual_Capita_Shadow_Cost_Minus_025_Hazard_USD'], height=h_f,
                    color=OKABE_ITO['orange'], edgecolor='black', lw=0.65,
-                   label='Food-Safety Biosecurity (-0.25 Alerts per 100,000 Tonnes)')
+                   label='Official Notification Rate (-0.25 Alerts per 100,000 Tonnes)')
     b4 = ax_f.barh(y_f + 1.5 * h_f, sh_sub['Annual_Capita_Shadow_Cost_Plus_50mg_EPA_USD'], height=h_f,
                    color=OKABE_ITO['purple'], edgecolor='black', lw=0.65,
-                   label='Dietary Omega-3 Adequacy (+50 Milligrams per Day)')
+                   label='Wholesale Omega-3 Availability (+50 Milligrams per Day)')
 
     for bar_grp, t_col in [(b1, OKABE_ITO['blue']), (b2, '#065F46'), (b3, '#B45309'), (b4, '#86198F')]:
         for bar in bar_grp:
@@ -900,9 +900,9 @@ def generate_figure_s12(df_sov, df_pareto):
         ax_a.plot([obs_cv[i], opt_cv[i]], [i, i], color=OKABE_ITO['green'], lw=2.8, zorder=3)
 
     ax_a.scatter(dom_cv, y_a, color=OKABE_ITO['vermilion'], marker='o', s=75, edgecolors='black', lw=0.8, zorder=5,
-                 label='Domestic Harvest Volatility (Autarky)')
+                 label='Stage 0: Raw Domestic Harvest CV (%)')
     ax_a.scatter(obs_cv, y_a, color=OKABE_ITO['orange'], marker='s', s=75, edgecolors='black', lw=0.8, zorder=6,
-                 label='Observed Trade-Stabilized Supply Volatility')
+                 label='Stage 1: Detrended Trade-Stabilized Supply CV (%)')
     ax_a.scatter(opt_cv, y_a, color=OKABE_ITO['green'], marker='*', s=145, edgecolors='black', lw=0.8, zorder=7,
                  label='Optimal Portfolio Supply Volatility')
 

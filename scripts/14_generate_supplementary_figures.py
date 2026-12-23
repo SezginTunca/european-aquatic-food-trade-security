@@ -137,7 +137,7 @@ def save_dual_si_figure(fig, fig_name):
 
 
 # =============================================================================
-# FIGURE S1: 64-YEAR GRANULAR COMMODITY PANEL ACROSS SEAFOOD FORMS (1962-2025)
+# FIGURE S1: 63-YEAR GRANULAR COMMODITY PANEL ACROSS SEAFOOD FORMS (1962-2024)
 # =============================================================================
 def plot_figure_s1():
     print("[*] Generating Figure S1: 64-Year Granular Commodity Panel...")
@@ -675,10 +675,23 @@ def plot_figure_s7():
     df_shap = pd.read_csv(os.path.join(TABLES_DIR, "Table_10_SHAP_Feature_Importance.csv")).sort_values('Mean_Absolute_SHAP', ascending=True).reset_index(drop=True)
 
     def _clean_feat_label(feat_name):
-        lbl = feat_name.replace('_', ' ').replace('Trophic Level', 'Marine Trophic Level')
-        lbl = lbl.replace('Importer Self Sufficiency Pct', 'Importer Self-Sufficiency (%)')
-        lbl = lbl.replace('Processing Form Ordinal', 'Processing Form Ladder')
-        return lbl
+        mapping = {
+            'Exporter_RCA': 'Exporter Comparative Advantage',
+            'Contiguity': 'Shared Land Border',
+            'Log_Distance': 'Log Bilateral Distance',
+            'Trophic_Level': 'Marine Trophic Level',
+            'Importer_Self_Sufficiency_Pct': 'Importer Self-Sufficiency (%)',
+            'Processing_Form_Ordinal': 'Processing Form Ladder (0-5)',
+            'Post_2014_Russian_Ban': 'Post-2014 Russian Embargo',
+            'Is_Intra_EU27': 'Intra-EU-27 Single Market',
+            'Post_2004_Enlargement': 'Post-2004 Eastern Enlargement',
+            'Is_Norway_Corridor': 'Norway Salmonid Corridor',
+            'Is_Switzerland_Corridor': 'Switzerland Alpine Corridor',
+            'Is_Iceland_Corridor': 'Iceland Demersal Corridor',
+            'Is_UK_Corridor': 'United Kingdom Corridor',
+            'Is_Turkey_Corridor': 'Türkiye Mariculture Corridor',
+        }
+        return mapping.get(feat_name, feat_name.replace('_', ' '))
 
     # (a) Feature Importance Ranking
     ax_a = axes[0, 0]
@@ -724,6 +737,12 @@ def plot_figure_s7():
         ax_b.axvline(0.0, color='#111111', ls='--', lw=0.9, alpha=0.7)
         ax_b.set_yticks(range(len(top8_feats)))
         ax_b.set_yticklabels([_clean_feat_label(f) for f in top8_feats], fontsize=8.4, fontweight='bold')
+    else:
+        ax_b.text(0.5, 0.5, 'Raw SHAP sample matrix not bundled.\nRun Script 04 or 15 with derived data\nto render beeswarm distributions.',
+                  transform=ax_b.transAxes, ha='center', va='center', fontsize=9.0, color='#475569',
+                  bbox=dict(boxstyle='round,pad=0.45', facecolor='#F8FAFC', edgecolor='#CBD5E1'))
+        ax_b.set_xticks([])
+        ax_b.set_yticks([])
     ax_b.set_xlabel('SHAP Impact on Log Trade Intensity', fontsize=10.2)
     ax_b.set_title('(b) Directional SHAP Attribution (Top 8 Predictors)', loc='left', fontsize=11.2, fontweight='bold')
     ax_b.grid(True, ls=':', alpha=0.4)
@@ -760,9 +779,9 @@ def plot_figure_s7():
     ax_d.axhline(0, color='#111111', ls='--', lw=1.0, label='Zero Error Parity')
     ax_d.set_ylim(-2.4, 2.7)
     ax_d.set_ylabel('Standardized Holdout Residual (z-score)', fontsize=10.2)
-    ax_d.set_title('(d) Chronological Holdout Residuals (2020–2024)', loc='left', fontsize=11.2, fontweight='bold')
+    ax_d.set_title('(d) Chronological Holdout Residuals (2019–2025)', loc='left', fontsize=11.2, fontweight='bold')
     ax_d.grid(True, ls=':', alpha=0.4, axis='y')
-    ax_d.text(0.96, 0.95, 'Chronological Test (2020–2024)\nOut-of-Sample R-Squared: 0.263\nRoot Mean Squared Error: 2.92\nMean Absolute Error: 2.36',
+    ax_d.text(0.96, 0.95, 'Chronological Test (2019–2025)\nOut-of-Sample R-Squared: 0.2929\nRoot Mean Squared Error: 2.865\nMean Absolute Error: 2.290',
               transform=ax_d.transAxes, ha='right', va='top', fontsize=8.1, fontweight='bold',
               bbox=dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.92, edgecolor='#CCCCCC'))
 

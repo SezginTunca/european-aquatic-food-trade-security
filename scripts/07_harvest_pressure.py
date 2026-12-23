@@ -42,10 +42,13 @@ CONSUMPTION_CSV = os.path.join(DATA_DIR, "eu_fao_consumption_self_sufficiency_19
 BILATERAL_PARQUET = os.path.join(DATA_DIR, "eu_species_bilateral_panel.parquet")
 COUNTRY_MAP_CSV = os.path.join(CONFIG_DIR, "european_country_mapping.csv")
 
-# Global production path (environment variable fallback to relative repo path)
+# Global production path (environment variable -> local data/raw/fao -> relative workspace fallback)
 FAO_PROD_ENV = os.environ.get("FAO_PRODUCTION_PARQUET")
+FAO_PROD_LOCAL = os.path.join(PROJECT_ROOT, "data", "raw", "fao", "global_production.parquet")
 if FAO_PROD_ENV and os.path.exists(FAO_PROD_ENV):
     FAO_PROD_PARQUET = FAO_PROD_ENV
+elif os.path.exists(FAO_PROD_LOCAL):
+    FAO_PROD_PARQUET = FAO_PROD_LOCAL
 else:
     FAO_PROD_PARQUET = os.path.normpath(
         os.path.join(PROJECT_ROOT, "..", "_Databases", "FAO", "raw_datasets", "research_ready", "global_production.parquet")

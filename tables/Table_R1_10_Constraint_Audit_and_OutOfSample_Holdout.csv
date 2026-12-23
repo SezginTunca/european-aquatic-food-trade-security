@@ -1,0 +1,7 @@
+Region,Obs_Satisfies_Base_Bounds,Obs_Satisfies_R5_Policy_Bounds,R5_Full_Solver_Success,R5_Full_Constraint_Path,R5_Full_Max_Constraint_Viol,Train_1990_2016_Obs_CV_Pct,Train_1990_2016_R5_CV_Pct,Train_CV_Reduction_Pct,Withheld_2017_2024_Obs_CV_Pct,Withheld_2017_2024_R5_CV_Pct,Withheld_OOS_CV_Change_Pct,OOS_Weight_Cost_Change_Pct,OOS_Weight_Hazard_Change_Pct,OOS_Weight_DispLWE_Change_Pct
+Pan-Europe (All 32 Nations),False,False,True,Strict_Interior (0.92/0.92/0.96/0.95/0.985/0.94),0.00e+00,12.88,11.56,-10.29,3.68,3.31,-10.11,-17.12,-6.0,-24.94
+EU-27 Aggregate,False,False,True,Strict_Interior (0.92/0.92/0.96/0.95/0.985/0.94),0.00e+00,12.12,9.44,-22.11,4.08,3.7,-9.3,-12.38,0.0,-22.15
+Western Europe,False,False,True,Strict_Interior (0.92/0.92/0.96/0.95/0.985/0.94),1.11e-16,19.93,17.06,-14.37,8.39,8.87,5.66,-15.8,-6.0,-24.87
+Southern Europe,False,False,True,Strict_Interior (0.92/0.92/0.96/0.95/0.985/0.94),0.00e+00,9.26,7.0,-24.33,2.55,2.91,14.4,-13.71,-0.0,-10.79
+Central & Eastern Europe,True,False,True,Strict_Interior (0.92/0.92/0.96/0.95/0.985/0.94),0.00e+00,18.82,18.42,-2.13,2.22,2.66,19.87,-12.01,-0.38,-22.68
+Northern Europe,False,False,True,Relaxed_to_NonDegradation (<=1.00 baseline),0.00e+00,9.71,9.54,-1.77,1.92,1.87,-2.83,-6.31,0.0,-11.46

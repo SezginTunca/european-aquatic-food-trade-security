@@ -1,0 +1,7 @@
+Region,R5_EPA_Det_Wholesale_mg_d,R5_EPA_MC_95CI_Low,R5_EPA_MC_95CI_High,Prob_Gross_GT_250mg_Pct,R5_EPA_PostWaste_Mean_mg_d,Prob_PostWaste_GT_250mg_Pct,R5_EPA_RecSupplyScale_mg_d,Cost_Change_FixedPrice_Pct,Cost_Change_Elas2_Pct,Cost_Change_Elas1_Pct,Cost_Change_Elas05_Pct,Breakeven_Tier1_Price_Rise_Pct,Hazard_Change_Base_Pct,Hazard_Change_IntraPlus25_Pct
+Pan-Europe (All 32 Nations),449.8,413.9,486.9,100.0,337.3,100.0,261.8,-10.23,-1.05,13.05,22.31,75.6,-7.25,-6.74
+EU-27 Aggregate,411.9,378.1,447.1,100.0,308.8,100.0,325.8,-10.08,-1.01,12.97,21.94,75.2,-6.84,-6.34
+Western Europe,275.4,253.8,298.1,99.1,206.6,0.0,251.2,-8.0,2.48,18.23,31.96,54.4,-6.41,-5.96
+Southern Europe,343.8,318.9,370.2,100.0,257.9,69.9,234.0,-10.27,-4.13,4.97,12.35,81.8,-8.81,-8.74
+Central & Eastern Europe,254.0,231.8,276.7,62.7,190.5,0.0,160.5,-11.74,-3.18,8.61,28.3,66.4,-17.87,-16.94
+Northern Europe,463.0,415.0,511.5,100.0,346.8,100.0,449.2,-10.48,-3.83,5.26,9.47,147.6,-12.81,-11.23

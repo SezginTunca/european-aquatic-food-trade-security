@@ -43,12 +43,12 @@ os.makedirs(MAIN_FIG_DIR, exist_ok=True)
 # Global Publication Styling
 plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
 plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 11.0
+plt.rcParams['font.size'] = 11.5
 plt.rcParams['axes.labelsize'] = 12.0
 plt.rcParams['axes.titlesize'] = 13.0
-plt.rcParams['xtick.labelsize'] = 10.5
-plt.rcParams['ytick.labelsize'] = 10.5
-plt.rcParams['legend.fontsize'] = 10.0
+plt.rcParams['xtick.labelsize'] = 11.0
+plt.rcParams['ytick.labelsize'] = 11.0
+plt.rcParams['legend.fontsize'] = 10.2
 plt.rcParams['figure.titlesize'] = 15.0
 plt.rcParams['pdf.fonttype'] = 42
 plt.rcParams['ps.fonttype'] = 42
@@ -234,14 +234,14 @@ def plot_figure_1():
     ax.text(17.7, 18.2, "FOOD SAFETY & BIOSECURITY",
             ha="center", va="center", fontsize=11.2, fontweight="bold", color=C_POL1_HEADER)
     c1_text = (
-        "• Origin Disparity: Extra-EU hazard\n"
-        "  rate 2.32x higher than Intra-EU (p < 0.001)\n"
+        "• Origin Disparity: Extra-Eur. notification rate\n"
+        "  2.32x Intra-Eur. (Poisson IRR = 2.58x, p < 0.001)\n"
         "• Veterinary Residues: 6.82x higher incidence\n"
         "  in third-country aquaculture sources\n"
-        "• Cold-Chain Integrity: 16.5x higher failure\n"
-        "  rate in containerized marine imports\n"
-        "• Trophic Risk: Heavy metal hazards rise\n"
-        "  3.61x per unit Trophic Level"
+        "• Cold-Chain & Microbial: Intra-Eur. microbial\n"
+        "  share 69.5%; cold-chain higher on Extra-Eur.\n"
+        "• Trophic Risk: Pooled heavy metals rise\n"
+        "  3.61x per unit Trophic Level (p_cl = 0.168)"
     )
     ax.text(3.6, 9.6, c1_text, ha="left", va="center", fontsize=9.4, color="#7F1D1D", linespacing=1.45)
 
@@ -251,14 +251,14 @@ def plot_figure_1():
     ax.text(50.0, 18.2, "NUTRITIONAL ACCESS & STABILITY",
             ha="center", va="center", fontsize=11.2, fontweight="bold", color=C_POL2_HEADER)
     c2_text = (
-        "• Supply Stabilization: Trade dampens national\n"
-        "  harvest volatility from 32.3% down to 24.6%\n"
+        "• Apparent Supply Volatility: Raw non-hub CV\n"
+        "  32.3%→24.6% (detrended core: -12.0%, 1990–2024)\n"
         "• Sourcing Stability: Partner diversification\n"
         "  protects domestic supply stability\n"
         "• Affordability Tiers: Small pelagics ($1.4–$2.5/kg)\n"
         "  vs salmonids ($8–$10) vs luxury ($13/kg)\n"
-        "• Nutrient Equity: Small pelagics deliver 12.8g\n"
-        "  protein per US Dollar (8.5x higher than luxury)"
+        "• Nutrient Equity: Small pelagics deliver high\n"
+        "  edible protein & EPA+DHA per US Dollar"
     )
     ax.text(35.9, 9.6, c2_text, ha="left", va="center", fontsize=9.4, color="#1E3A8A", linespacing=1.45)
 
@@ -272,10 +272,10 @@ def plot_figure_1():
         "  requires 3.35 MMT Live-Weight Equivalent\n"
         "• Farmed Sourcing: Extra-EU aquaculture share\n"
         "  expanded from 14.3% (1990) to 23.6% (2024)\n"
-        "• Autarky Deficit: Full self-sufficiency requires\n"
-        "  14.89 MMT vs 13.38 MMT historical peak\n"
-        "• Carrying Capacity: Trade offsets domestic\n"
-        "  ecological harvesting boundaries"
+        "• Historical Benchmark: Total 14.89 vs 14.87 MMT\n"
+        "  (1997 total); capture 11.34 vs 13.38 MMT peak\n"
+        "• Availability ≠ Intake: Wholesale supply\n"
+        "  precedes 20–30% retail & household losses"
     )
     ax.text(68.2, 9.6, c3_text, ha="left", va="center", fontsize=9.4, color="#14532D", linespacing=1.45)
 
@@ -309,7 +309,11 @@ def plot_figure_2():
     exports = df_m['Export_Value_USD_B'].values
     turnover = df_m['Total_Turnover_USD_B'].values
     
-    ax_a.plot(years, turnover, color='#0F172A', lw=1.8, label='Gross Turnover (US $122.6 Billion in 2024)')
+    r1_macro_path = os.path.join(TABLES_DIR, "Table_R1_1_Macro_Annual_Nominal_vs_Real_1962_2024.csv")
+    ax_a.plot(years, turnover, color='#0F172A', lw=1.9, label='Nominal Turnover ($122.6B, 5.5x vs 2000)')
+    if os.path.exists(r1_macro_path):
+        df_r1m = pd.read_csv(r1_macro_path).sort_values('Year')
+        ax_a.plot(df_r1m['Year'].values, df_r1m['Turnover_Real_2024_USD_B'].values, color='#0284C7', lw=1.6, ls='-.', label='Real Turnover (2024 $, 3.0x vs 2000)')
     ax_a.plot(years, imports, color='#DC2626', lw=1.4, ls='--', label='Gross Imports (US $63.9 Billion)')
     ax_a.plot(years, exports, color='#16A34A', lw=1.4, ls=':', label='Gross Exports (US $58.7 Billion)')
     ax_a.fill_between(years, exports, imports, color='#FEE2E2', alpha=0.6, label='Net Deficit (-US $5.2 Billion in 2024)')
@@ -1252,7 +1256,7 @@ def plot_figure_5():
 def plot_figure_6():
     print("[*] Generating Figure 6 (6 Panels)...")
     fig, axes = plt.subplots(2, 3, figsize=(18.4, 11.4), dpi=600)
-    plt.subplots_adjust(wspace=0.50, hspace=0.30, left=0.095, right=0.985, top=0.960, bottom=0.065)
+    plt.subplots_adjust(wspace=0.54, hspace=0.30, left=0.105, right=0.972, top=0.960, bottom=0.065)
 
     df_haz = pd.read_csv(os.path.join(TABLES_DIR, "Table_A_Hazard_Notifications_by_Class_Origin.csv"))
     df_a2 = pd.read_csv(os.path.join(TABLES_DIR, "Table_A2_Hazard_Rate_Model.csv"))
@@ -1272,22 +1276,22 @@ def plot_figure_6():
     y_pos = np.arange(len(classes))
     h = 0.55
 
-    ax_a.barh(y_pos, -intra_rate, color='#0072B2', edgecolor='#0F172A', lw=0.5, height=h, label='Intra-European Union')
-    ax_a.barh(y_pos, extra_rate, color='#D55E00', edgecolor='#0F172A', lw=0.5, height=h, label='Extra-European Union')
+    ax_a.barh(y_pos, -intra_rate, color='#0072B2', edgecolor='#0F172A', lw=0.5, height=h, label='Intra-European (32-Nation Panel)')
+    ax_a.barh(y_pos, extra_rate, color='#D55E00', edgecolor='#0F172A', lw=0.5, height=h, label='Extra-European')
     ax_a.axvline(0, color='#0F172A', lw=0.8)
     ax_a.set_yticks(y_pos)
     ax_a.set_yticklabels(classes, fontsize=9.8)
     ax_a.set_xlabel('Notification Rate per 100,000 Tonnes Imported')
-    ax_a.set_title('(a) Hazard Disparities: Extra-EU versus Intra-EU', loc='left', fontweight='bold')
-    ax_a.set_xlim(-1.60, 2.45)
+    ax_a.set_title('(a) Notification Rates: Extra- vs. Intra-European', loc='left', fontweight='bold')
+    ax_a.set_xlim(-1.95, 2.85)
     ax_a.legend(loc='lower right', frameon=False, fontsize=9.2)
     ax_a.grid(True, axis='x', ls=':', alpha=0.4)
 
     for i, r in enumerate(ratios):
         if r > 1.0:
-            ax_a.text(extra_rate[i] + 0.05, i, f"{r:.1f}x Extra-EU", va='center', ha='left', fontsize=9.2, fontweight='bold', color='#D55E00')
+            ax_a.text(extra_rate[i] + 0.05, i, f"{r:.1f}x Extra-Eur.", va='center', ha='left', fontsize=9.2, fontweight='bold', color='#D55E00')
         else:
-            ax_a.text(-intra_rate[i] - 0.05, i, f"{1/r:.1f}x Intra-EU", va='center', ha='right', fontsize=9.2, fontweight='bold', color='#0072B2')
+            ax_a.text(-intra_rate[i] - 0.05, i, f"{1/r:.1f}x Intra-Eur.", va='center', ha='right', fontsize=9.2, fontweight='bold', color='#0072B2')
 
     # (b) Heavy Metal Trophic Biomagnification
     ax_b = axes[0, 1]
@@ -1301,7 +1305,7 @@ def plot_figure_6():
     x_smooth = np.linspace(2.0, 4.5, 100)
     beta = 1.2843
     y_smooth = np.exp(-3.8 + beta * x_smooth)
-    ax_b.plot(x_smooth, y_smooth, color='#D55E00', lw=1.8, label='Poisson Fit: Incidence Rate Ratio = 3.61x per TL')
+    ax_b.plot(x_smooth, y_smooth, color='#D55E00', lw=1.8, label='Pooled Metals IRR=3.61x (p_rob=0.006, p_cl=0.168)')
     ax_b.fill_between(x_smooth, y_smooth * 0.72, y_smooth * 1.35, color='#D55E00', alpha=0.15, label='95% Confidence Band')
 
     name_map = {
@@ -1320,8 +1324,8 @@ def plot_figure_6():
     ax_b.set_xlim(1.9, 4.75)
     ax_b.set_ylim(0, 11.0)
     ax_b.set_xlabel('Marine Trophic Level')
-    ax_b.set_ylabel('Hazard Notifications per 100,000 Tonnes')
-    ax_b.set_title('(b) Methylmercury Trophic Biomagnification', loc='left', fontweight='bold')
+    ax_b.set_ylabel('Official Notifications per 100,000 Tonnes')
+    ax_b.set_title('(b) Pooled Heavy-Metal Notification Rates vs TL', loc='left', fontweight='bold')
     ax_b.legend(loc='upper left', frameon=False, fontsize=9.5)
     ax_b.grid(True, ls=':', alpha=0.4)
 
@@ -1330,12 +1334,12 @@ def plot_figure_6():
     df_a4_sort = df_a4.sort_values('Rate_per_100kt', ascending=True)
     y_pos_c = np.arange(len(df_a4_sort))
     
-    arch_cols = ['#0072B2', '#56B4E9', '#009E73', '#E69F00', '#D55E00']
-    ax_c.barh(y_pos_c, df_a4_sort['Rate_per_100kt'], 0.55, color=arch_cols, edgecolor='#0F172A', lw=0.5)
+    arch_cols = ['#0072B2', '#56B4E9', '#009E73', '#0F766E', '#64748B', '#CC79A7', '#E69F00', '#D55E00']
+    ax_c.barh(y_pos_c, df_a4_sort['Rate_per_100kt'], 0.55, color=arch_cols[:len(df_a4_sort)], edgecolor='#0F172A', lw=0.5)
     ax_c.set_yticks(y_pos_c)
     ax_c.set_yticklabels(df_a4_sort['Supplier_Archetype'], fontsize=9.8)
-    ax_c.set_xlabel('Hazard Notifications per 100,000 Tonnes')
-    ax_c.set_title('(c) Hazard Rates by Supplier Profile', loc='left', fontweight='bold')
+    ax_c.set_xlabel('Official Notifications per 100,000 Tonnes')
+    ax_c.set_title('(c) Notification Rates by Supplier Profile', loc='left', fontweight='bold')
     ax_c.set_xlim(0, 6.4)
     ax_c.grid(True, axis='x', ls=':', alpha=0.4)
 
@@ -1384,7 +1388,7 @@ def plot_figure_6():
     ax_d.set_yticks(y_glm)
     ax_d.set_yticklabels(clean_terms, fontsize=8.8)
     ax_d.set_xlabel('Incidence Rate Ratio (95% Confidence Interval)')
-    ax_d.set_title('(d) Exposure-Adjusted Hazard Rate Forest Plot', loc='left', fontweight='bold')
+    ax_d.set_title('(d) Adjusted Notification IRR Forest Plot', loc='left', fontweight='bold')
     ax_d.set_xlim(0, 16.0)
     ax_d.set_ylim(-0.6, len(df_glm) - 0.4)
     ax_d.legend(loc='lower right', frameon=True, facecolor='white', framealpha=0.92, edgecolor='#CBD5E1', fontsize=8.2)
@@ -1463,7 +1467,7 @@ def plot_figure_6():
 
     ax_f.set_yticks(y_int)
     ax_f.set_yticklabels(int_labels, fontsize=9.2)
-    ax_f.set_xlabel('Origin × Trophic Interaction Log-Rate Coefficient (95% CI)')
+    ax_f.set_xlabel('Interaction Log-Rate Coefficient (95% CI)')
     ax_f.set_title('(f) Origin × Trophic Level Interaction Slopes', loc='left', fontweight='bold')
     ax_f.set_xlim(-7.6, 8.0)
     ax_f.set_ylim(-0.6, len(df_int_p) - 0.4)
@@ -1525,7 +1529,7 @@ def plot_figure_7():
     ax_a.set_xlim(-0.16, 1.25)
     ax_a.set_ylim(-0.16, 1.05)
     ax_a.axis('off')
-    ax_a.set_title('(a) Dietary Supply Structure Ternary Plot (2024)', loc='left', fontweight='bold')
+    ax_a.set_title('(a) Apparent Supply Structure Ternary Plot (2024)', loc='left', fontweight='bold')
     ax_a.legend(loc='center left', bbox_to_anchor=(0.60, 0.20), frameon=True, facecolor='white', framealpha=0.92, fontsize=9.2)
 
     # (b) Domestic Catch Volatility vs Apparent Supply Volatility
@@ -1549,7 +1553,7 @@ def plot_figure_7():
     ax_b.set_ylim(0, 50)
     ax_b.set_xlabel('Domestic Catch Volatility (Coefficient of Variation, %)')
     ax_b.set_ylabel('Apparent Supply Volatility (Coefficient of Variation, %)')
-    ax_b.set_title('(b) Trade-Mediated Supply Stabilization', loc='left', fontweight='bold')
+    ax_b.set_title('(b) Supply Volatility: Raw & Detrended (-12%)', loc='left', fontweight='bold')
     ax_b.legend(loc='upper left', frameon=False, fontsize=9.5)
     ax_b.grid(True, ls=':', alpha=0.4)
 
@@ -1630,7 +1634,7 @@ def plot_figure_7():
     ax_d.set_ylim(-0.6, len(sel_species) + 1.1)
     ax_d.set_xlabel('Customs Wholesale Unit Value (US Dollars / kg)')
     ax_d.set_title('(d) Species Affordability & Nutritional Density', loc='left', fontweight='bold')
-    ax_d.text(16.2, len(sel_species) + 0.1, 'Protein\n(g / USD)', ha='center', va='bottom', fontsize=8.8, fontweight='bold', color='#15803D')
+    ax_d.text(16.2, len(sel_species) + 0.1, 'Edible Prot.\n(g / USD)', ha='center', va='bottom', fontsize=8.8, fontweight='bold', color='#15803D')
     ax_d.text(20.6, len(sel_species) + 0.1, 'EPA+DHA\n(mg / USD)', ha='center', va='bottom', fontsize=8.8, fontweight='bold', color='#0072B2')
     ax_d.grid(True, ls=':', alpha=0.4, axis='x')
 
@@ -1749,15 +1753,16 @@ def plot_figure_8():
     ax_b.legend(loc='lower left', frameon=True, facecolor='white', framealpha=0.92, fontsize=9.8)
     ax_b.grid(True, ls=':', alpha=0.4)
 
-    # (c) Ecological Carrying Capacity Deficit Waterfall
+    # (c) Comparable Historical Production Benchmarks Waterfall
     ax_c = axes[0, 2]
     waterfall_items = [
-        ("2024 Domestic\nCatch", 8.00, False),
-        ("2024 Domestic\nAquaculture", 1.27, True),
-        ("Subtotal\n(Domestic)", 9.27, 'subtotal'),
-        ("Net Displaced\nHarvest", 3.35, True),
-        ("Autarky Required\nExtraction", 14.89, 'total'),
-        ("1997 Peak\nCatch", 13.38, 'benchmark')
+        ("2024\nCapture", 8.00, False),
+        ("2024\nAquacult.", 3.55, True),
+        ("2024\nTotal", 11.54, 'subtotal'),
+        ("Net Extra-\nEur. LWE", 3.35, True),
+        ("Zero-Imp.\nTotal Req.", 14.89, 'total'),
+        ("1997 Peak\nTotal", 14.87, 'benchmark'),
+        ("1997 Peak\nCapture", 13.38, 'benchmark')
     ]
     curr_y = 0.0
     for i, (name, val, is_inc) in enumerate(waterfall_items):
@@ -1773,13 +1778,13 @@ def plot_figure_8():
             bottom = 0.0; height = val; col = '#0072B2'; curr_y = val
 
         ax_c.bar(i, height, bottom=bottom, color=col, edgecolor='#0F172A', lw=0.6, width=0.60, zorder=2)
-        ax_c.text(i, bottom + height + 0.35, f"{val:.2f} MMT", ha='center', va='bottom', fontsize=9.0, fontweight='bold')
+        ax_c.text(i, bottom + height + 0.35, f"{val:.2f}", ha='center', va='bottom', fontsize=9.0, fontweight='bold')
 
     ax_c.set_xticks(range(len(waterfall_items)))
-    ax_c.set_xticklabels([w[0] for w in waterfall_items], fontsize=9.5, rotation=25, ha='right')
+    ax_c.set_xticklabels([w[0] for w in waterfall_items], fontsize=8.5, rotation=32, ha='right')
     ax_c.set_ylabel('Aquatic Biomass (Million Tonnes Live-Weight Equivalent)')
     ax_c.set_ylim(0, 19.5)
-    ax_c.set_title('(c) Trade-Autarky Carrying Capacity Gap', loc='left', fontweight='bold')
+    ax_c.set_title('(c) Comparable Historical Production Benchmarks', loc='left', fontweight='bold')
     ax_c.grid(True, axis='y', ls=':', alpha=0.4)
 
     # (d) Daily Micronutrient & Protein Sourcing by Region

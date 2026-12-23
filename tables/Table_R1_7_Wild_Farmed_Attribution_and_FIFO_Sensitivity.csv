@@ -1,0 +1,34 @@
+Metric,Category,Year,Value,Share_Pct,Notes
+Rule_Breakdown_2024,Assumed_Bivalve_95pct_Farmed,2024,132.07,3.31,kt product weight
+Rule_Breakdown_2024,Assumed_OtherFinfish_PartnerRule,2024,337.94,8.46,kt product weight
+Rule_Breakdown_2024,Assumed_Salmon_PartnerRule,2024,129.68,3.25,kt product weight
+Rule_Breakdown_2024,Assumed_Shrimp_PartnerRule,2024,722.74,18.1,kt product weight
+Rule_Breakdown_2024,Pure_Farmed_Species,2024,147.12,3.68,kt product weight
+Rule_Breakdown_2024,Pure_Wild_Species,2024,2523.92,63.2,kt product weight
+Farmed_Share_Comparison,Round0_SpeciesRule,1990,0.702,14.26,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,1990,0.702,5.96,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,1990,0.702,5.96,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,1995,1.58,18.29,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,1995,1.58,8.41,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,1995,1.58,8.41,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,2000,1.783,21.65,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,2000,1.783,8.77,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,2000,1.783,8.77,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,2005,2.393,23.82,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,2005,2.393,14.27,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,2005,2.393,14.27,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,2010,2.393,27.67,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,2010,2.393,19.89,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,2010,2.393,19.89,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,2015,3.446,28.28,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,2015,3.446,22.99,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,2015,3.446,22.99,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,2020,3.769,21.79,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,2020,3.769,20.11,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,2020,3.769,20.11,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Farmed_Share_Comparison,Round0_SpeciesRule,2024,3.993,23.61,MMT gross extra-EU imports
+Farmed_Share_Comparison,FAO_Empirical_Ratio_ReprocOverride,2024,3.993,22.16,Empirical FAO species-partner ratio + CHN/THA whitefish wild
+Farmed_Share_Comparison,FAO_Empirical_Ratio_NoOverride,2024,3.993,22.16,Unadjusted empirical FAO ratio (shows reprocessing bias)
+Embodied_Feed_FIFO_2024,Low_FIFO_Bound_MMT_LWE,2024,0.427,,Wild forage fish embodied in 2024 farmed extra-EU imports (excludes direct capture)
+Embodied_Feed_FIFO_2024,High_FIFO_Bound_MMT_LWE,2024,0.967,,Upper-bound wild forage fish embodied in 2024 farmed extra-EU imports
+Embodied_Feed_FIFO_2024,Gross_EU32_Fishmeal_Exports_2024_MMT_LWE,2024,2.748,,Potential feed double-counting upper bound (fishmeal x 4.5)

@@ -15,6 +15,8 @@ data/raw/
 # Output directories (generated locally during replication)
 figures/*.png
 figures/*.pdf
+figures/*.jpg
+figures/*.tif
 tables/*.xlsx
 
 # Environment & IDE

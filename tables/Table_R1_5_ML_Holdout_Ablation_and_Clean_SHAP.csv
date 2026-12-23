@@ -1,0 +1,15 @@
+Feature,Mean_Absolute_SHAP,Relative_Importance_Pct,Cumulative_Importance_Pct
+Exporter_RCA,0.621,19.44,19.44
+Contiguity,0.5313,16.64,36.08
+Log_Distance,0.5242,16.41,52.49
+Trophic_Level,0.382,11.96,64.45
+Importer_Self_Sufficiency_Pct,0.3632,11.37,75.82
+Processing_Form_Ordinal,0.3032,9.49,85.31
+Post_2014_Russian_Ban,0.175,5.48,90.79
+Is_Intra_EU27,0.0851,2.67,93.46
+Post_2004_Enlargement,0.051,1.6,95.06
+Is_Norway_Corridor,0.0488,1.53,96.59
+Is_Switzerland_Corridor,0.0355,1.11,97.7
+Is_Iceland_Corridor,0.0326,1.02,98.72
+Is_UK_Corridor,0.0298,0.93,99.65
+Is_Turkey_Corridor,0.011,0.34,99.99

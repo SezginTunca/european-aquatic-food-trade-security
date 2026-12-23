@@ -250,12 +250,13 @@ def run_ml_gravity_models(df):
     print("=" * 80)
     t0 = time.time()
     
+    # 14 active features for chronological 1988-2018 training (excludes zero-variance Post_2020_Brexit_COVID)
     features = [
         'Log_Distance', 'Contiguity', 'Is_Intra_EU27', 'Is_Norway_Corridor',
         'Is_Turkey_Corridor', 'Is_Iceland_Corridor', 'Is_UK_Corridor',
         'Is_Switzerland_Corridor', 'Trophic_Level', 'Processing_Form_Ordinal',
         'Exporter_RCA', 'Importer_Self_Sufficiency_Pct', 'Post_2004_Enlargement',
-        'Post_2014_Russian_Ban', 'Post_2020_Brexit_COVID'
+        'Post_2014_Russian_Ban'
     ]
     target = 'Log_Trade_Value'
     
